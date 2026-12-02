@@ -2,33 +2,58 @@
 
 Website for BuildBot Kids: 3D printing, creativity, design and STEM.
 
-Instagram: [@buildbotkids](https://www.instagram.com/buildbotkids/)
+Live at [www.buildbotkids.com](https://www.buildbotkids.com) · Instagram: [@buildbotkids](https://www.instagram.com/buildbotkids/)
 
 ## How the site is put together
 
-The whole site is one file, `index.html`. Product photos go in the `images/` folder.
+| File | What it is |
+|---|---|
+| `index.html` | Home page |
+| `shop.html` | Shop now |
+| `pictures.html` | Pictures |
+| `videos.html` | Video collection |
+| `custom.html` | Custom prints, print your own design, picture to 3D print |
+| `community.html` | Giving back to the community |
+| `about.html` | About and contact |
+| `css/site.css` | Styles shared by every page |
+| `js/site.js` | Shop listings, videos and pictures lists, shared script |
+| `images/` | Photos and the logo |
+| `videos/` | Video files (optional; YouTube links also work) |
 
-## Adding or changing a listing
+## Adding a shop listing
 
-Open `index.html` and find the list that starts with `var DEFAULTS = [`. Each line is one listing:
+Open `js/site.js` and find `var DEFAULTS = [`. Each line is one listing:
 
 ```js
 { name: "Custom Keychains", blurb: "Short description.", price: "$5", img: "images/keychain.jpg", tint: "#E8508F", category: "Gifting" },
 ```
 
-- `name`: the title on the card
-- `blurb`: one short sentence
-- `price`: for example `"$5"`. Leave `""` to show "Message for price"
-- `img`: a photo in the `images/` folder. Leave it out to show the placeholder
-- `tint`: background color of the photo area
-- `category`: `"Christmas"`, `"Halloween"` or `"Gifting"`. Leave it out to show under All only
+- `price`: leave `""` to show "Message for price"
+- `img`: a photo in `images/`. Leave it out to show the placeholder
+- `category`: `"Christmas"`, `"Halloween"` or `"Gifting"`
 - `cta`: button text. Leave it out for "Order"
-- `pay`: a Stripe Payment Link, for example `"https://buy.stripe.com/abc123"`. With it, the button becomes "Buy now" and opens Stripe's checkout. Without it, the button goes to Instagram
+- `pay`: a Stripe Payment Link (`"https://buy.stripe.com/..."`). With it, the button becomes "Buy now"
 
-## Taking payments with Stripe
+## Adding a video
 
-Payments run on Stripe Payment Links. Create one link per listing in the Stripe Dashboard (Payment Links, then New), copy it, and put it in that listing's `pay` field. No Stripe keys or passwords go in this repository.
+In `js/site.js`, add a line to `var VIDEOS = [`:
 
-## Custom domain
+```js
+{ title: "Printing a dragon", blurb: "Short description.", collection: "Print time-lapses", youtube: "VIDEO_ID" },
+```
 
-The `CNAME` file holds the site's address (`www.buildbotkids.com`). Do not delete it.
+Use `youtube` with the 11-character id from the YouTube link, or `file: "videos/name.mp4"`.
+`HERO_VIDEO` sets the video on the home page the same way.
+
+## Adding a picture
+
+In `js/site.js`, add a line to `var PICTURES = [`:
+
+```js
+{ img: "images/dragon.jpg", caption: "Green dragon" },
+```
+
+## Payments and domain
+
+Payments run on Stripe Payment Links. No Stripe keys or passwords go in this repository.
+The `CNAME` file holds the site's address. Do not delete it.

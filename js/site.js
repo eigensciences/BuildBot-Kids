@@ -1,0 +1,282 @@
+/* ---------------------------------------------------------------
+   BuildBot Kids: one script shared by every page.
+
+   SHOP LISTINGS: edit the DEFAULTS list below. One line per listing:
+   name, blurb, price, img ("images/file.jpg"), tint, category
+   ("Christmas", "Halloween" or "Gifting"), cta (button text) and
+   pay (a Stripe Payment Link, which turns the button into Buy now).
+
+   VIDEOS and PICTURES: edit the lists further down.
+---------------------------------------------------------------- */
+var DEFAULTS = [
+  { name: "Christmas Prints", blurb: "3D printed Christmas items for the tree, the table and the stocking.", price: "Coming soon", tint: "#1FA971", cta: "Ask us", category: "Christmas" },
+  { name: "Advent Calendar", blurb: "A 3D printed Advent calendar to count down to Christmas.", price: "Coming soon", tint: "#E8508F", cta: "Ask us", category: "Christmas" },
+  { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "", tint: "#E8508F", category: "Gifting" },
+  { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "", tint: "#18A9C4" },
+  { name: "Fidgets & Toys", blurb: "Wiggly, clicky toys that come off the printer ready to play.", price: "", tint: "#E8508F" },
+  { name: "Educational Models", blurb: "Models you can hold, made for learning and school projects.", price: "", tint: "#18A9C4" },
+  { name: "Live Design Demo", blurb: "Watch a design go from the screen to a real object.", price: "", tint: "#E8508F", cta: "Ask us" }
+];
+var INSTAGRAM = "https://www.instagram.com/buildbotkids/";
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+function str(v, max) { return (typeof v === "string" ? v : "").slice(0, max); }
+function safeTint(t) { return /^#[0-9A-Fa-f]{6}$/.test(t || "") ? t : "#E8508F"; }
+function photoUrl(p) {
+  if (typeof p.photo === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(p.photo)) return "/_blob/" + p.photo;
+  if (typeof p.img === "string" && /^images\/[A-Za-z0-9_.-]+$/.test(p.img)) return p.img;
+  return "";
+}
+
+function placeholder() {
+  var soon = el("div", "soon");
+  soon.innerHTML = '<svg viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="6" width="42" height="6" rx="3" fill="currentColor"/><rect x="8" y="10" width="5" height="34" rx="2.5" fill="currentColor"/><rect x="41" y="10" width="5" height="34" rx="2.5" fill="currentColor"/><path d="M22 12h10v8l-5 7-5-7z" fill="currentColor"/><rect x="4" y="42" width="46" height="6" rx="3" fill="currentColor"/></svg>';
+  soon.appendChild(el("span", "", "Photo coming soon"));
+  return soon;
+}
+
+/* A listing with a Stripe Payment Link in "pay" gets a Buy now button that opens Stripe's checkout. */
+function payUrl(p) { return typeof p.pay === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/?=&%.]+$/.test(p.pay) ? p.pay : ""; }
+
+var grid = document.getElementById("shop-grid");
+var shopList = [], shopCat = "";
+function renderShop(all) {
+  if (all) shopList = all;
+  var list = shopCat ? shopList.filter(function (p) { return p.category === shopCat; }) : shopList;
+  var limit = parseInt(grid.dataset.limit, 10);
+  if (limit) list = list.slice(0, limit);
+  grid.textContent = "";
+  if (!list.length) {
+    grid.appendChild(el("p", "empty", shopCat ? shopCat + " prints are coming soon. Check back or follow us on Instagram." : "New prints are on the way. Check back soon."));
+    return;
+  }
+  list.forEach(function (p) {
+    var name = str(p.name, 60) || "Untitled print";
+    var pay = payUrl(p);
+    var cta = str(p.cta, 16) || (pay ? "Buy now" : "Order");
+    var card = el("article", "card");
+    var photo = el("div", "photo");
+    photo.style.setProperty("--tint", safeTint(p.tint));
+    var url = photoUrl(p);
+    if (url) {
+      var img = el("img");
+      img.alt = name;
+      img.loading = "lazy";
+      img.addEventListener("error", function () { photo.textContent = ""; photo.appendChild(placeholder()); });
+      img.src = url;
+      photo.appendChild(img);
+    } else {
+      photo.appendChild(placeholder());
+    }
+    var body = el("div", "card-body");
+    body.appendChild(el("h3", "", name));
+    body.appendChild(el("p", "", str(p.blurb, 200)));
+    var foot = el("div", "card-foot");
+    foot.appendChild(el("span", "price", str(p.price, 24) || "Message for price"));
+    var order = el("a", pay ? "btn primary small" : "btn ghost small", cta);
+    order.href = pay || INSTAGRAM;
+    if (pay) { order.target = "_blank"; order.rel = "noopener"; }
+    order.setAttribute("aria-label", cta + ": " + name + (pay ? ", secure checkout with Stripe" : " on Instagram"));
+    foot.appendChild(order);
+    body.appendChild(foot);
+    card.appendChild(photo);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+if (grid) renderShop(DEFAULTS);
+var tabs = document.querySelectorAll(".tab");
+tabs.forEach(function (t) {
+  t.addEventListener("click", function () {
+    shopCat = t.dataset.cat;
+    tabs.forEach(function (o) { o.setAttribute("aria-pressed", o === t ? "true" : "false"); });
+    renderShop();
+  });
+});
+
+/* Hero: draw an Advent calendar as printed layers, bottom to top, then its 24 doors. */
+(function () {
+  var g = document.getElementById("slice-layers");
+  var doors = document.getElementById("slice-doors");
+  if (!g || !doors) return;
+  var NS = "http://www.w3.org/2000/svg", BODY = 22, ROOF = 11, N = BODY + ROOF, H = 5, GAP = 1.2, STEP = H + GAP, BASE = 262;
+  for (var i = 0; i < N; i++) {
+    var w = 100;
+    if (i >= BODY) w = 110 - 100 * ((i - BODY) / (ROOF - 1));
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("class", "layer");
+    r.setAttribute("x", (180 - w).toFixed(1));
+    r.setAttribute("y", (BASE - (i + 1) * STEP).toFixed(1));
+    r.setAttribute("width", (2 * w).toFixed(1));
+    r.setAttribute("height", H);
+    r.setAttribute("rx", 2.5);
+    r.setAttribute("opacity", i % 2 ? 0.78 : 1);
+    r.style.animationDelay = (i * 45) + "ms";
+    g.appendChild(r);
+  }
+  var COLS = 6, ROWS = 4, left = 88, top = BASE - BODY * STEP + 6, cw = 184 / COLS, ch = (BODY * STEP - 12) / ROWS, size = 23;
+  for (var n = 0; n < COLS * ROWS; n++) {
+    var cx = left + (n % COLS + 0.5) * cw, cy = top + (Math.floor(n / COLS) + 0.5) * ch;
+    var d = document.createElementNS(NS, "g");
+    d.setAttribute("class", "door");
+    d.style.animationDelay = (N * 45 + n * 35) + "ms";
+    var box = document.createElementNS(NS, "rect");
+    box.setAttribute("x", (cx - size / 2).toFixed(1));
+    box.setAttribute("y", (cy - size / 2).toFixed(1));
+    box.setAttribute("width", size);
+    box.setAttribute("height", size);
+    box.setAttribute("rx", 4);
+    var num = document.createElementNS(NS, "text");
+    num.setAttribute("x", cx.toFixed(1));
+    num.setAttribute("y", (cy + 0.5).toFixed(1));
+    num.textContent = n + 1;
+    d.appendChild(box);
+    d.appendChild(num);
+    doors.appendChild(d);
+  }
+  document.getElementById("layer-count").textContent = "Layer " + N + " of " + N;
+})();
+
+/* Christmas popup: shown each time the site opens. */
+(function () {
+  var pop = document.getElementById("xmas-pop");
+  if (!pop) return;
+  function close() { pop.hidden = true; document.removeEventListener("keydown", onKey); }
+  function onKey(e) { if (e.key === "Escape") close(); }
+  document.getElementById("xmas-x").addEventListener("click", close);
+  document.getElementById("xmas-close").addEventListener("click", close);
+  pop.addEventListener("click", function (e) { if (e.target === pop) close(); });
+  document.addEventListener("keydown", onKey);
+  try { document.getElementById("xmas-close").focus({ preventScroll: true }); } catch (e) {}
+})();
+
+var swatches = document.querySelectorAll(".swatch");
+swatches.forEach(function (s) {
+  s.addEventListener("click", function () {
+    document.documentElement.style.setProperty("--bot", s.dataset.color);
+    swatches.forEach(function (o) { o.setAttribute("aria-pressed", o === s ? "true" : "false"); });
+  });
+});
+
+/* ---------------------------------------------------------------
+   VIDEOS. One line per video:
+   { title: "Printing a dragon", blurb: "Short description.", collection: "Print time-lapses", youtube: "VIDEO_ID" }
+   Use youtube: "the 11-character id from the YouTube link"
+   or  file: "videos/name.mp4" for a video stored in the videos folder.
+   HERO_VIDEO is the video on the home page, written the same way
+   (a YouTube id or "videos/name.mp4"). Leave "" to show the drawing.
+---------------------------------------------------------------- */
+var HERO_VIDEO = "";
+var VIDEOS = [];
+var VIDEO_PLACEHOLDERS = [
+  { title: "Print time-lapses", blurb: "Watch a print grow from the first layer to the last.", tint: "#18A9C4" },
+  { title: "Design demos", blurb: "See how an idea becomes a 3D model on screen.", tint: "#E8508F" },
+  { title: "Finished prints", blurb: "A closer look at prints fresh off the printer.", tint: "#1FA971" }
+];
+
+function videoSource(v) {
+  if (typeof v === "string") v = /^videos\//.test(v) ? { file: v } : { youtube: v };
+  if (v && typeof v.youtube === "string" && /^[A-Za-z0-9_-]{11}$/.test(v.youtube)) return { kind: "youtube", url: "https://www.youtube-nocookie.com/embed/" + v.youtube };
+  if (v && typeof v.file === "string" && /^videos\/[A-Za-z0-9_.-]+\.(mp4|webm)$/.test(v.file)) return { kind: "file", url: v.file };
+  return null;
+}
+function videoPlayer(src, title, cls) {
+  var n;
+  if (src.kind === "youtube") {
+    n = el("iframe", cls);
+    n.src = src.url;
+    n.title = title;
+    n.loading = "lazy";
+    n.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    n.allowFullscreen = true;
+  } else {
+    n = el("video", cls);
+    n.src = src.url;
+    n.controls = true;
+    n.preload = "metadata";
+    n.playsInline = true;
+    n.setAttribute("aria-label", title);
+  }
+  return n;
+}
+
+(function () {
+  var vgrid = document.getElementById("video-grid");
+  if (!vgrid) return;
+  var list = VIDEOS.filter(function (v) { return videoSource(v); });
+  var soon = !list.length;
+  if (soon) list = VIDEO_PLACEHOLDERS;
+  var limit = parseInt(vgrid.dataset.limit, 10);
+  if (limit) list = list.slice(0, limit);
+  list.forEach(function (v) {
+    var title = str(v.title, 80) || "BuildBot Kids video";
+    var card = el("article", "vcard");
+    if (soon) {
+      var frame = el("div", "vframe");
+      frame.style.setProperty("--tint", safeTint(v.tint));
+      frame.innerHTML = '<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l13 8-13 8z" fill="currentColor"/></svg>';
+      frame.appendChild(el("span", "", "Coming soon"));
+      card.appendChild(frame);
+    } else {
+      card.appendChild(videoPlayer(videoSource(v), title, "vframe"));
+    }
+    var body = el("div", "vbody");
+    if (!soon && v.collection) body.appendChild(el("p", "eyebrow", str(v.collection, 40)));
+    body.appendChild(el("h3", "", title));
+    if (v.blurb) body.appendChild(el("p", "", str(v.blurb, 200)));
+    card.appendChild(body);
+    vgrid.appendChild(card);
+  });
+})();
+
+/* ---------------------------------------------------------------
+   PICTURES page. One line per picture:
+   { img: "images/dragon.jpg", caption: "Green dragon, 6 inches tall" }
+---------------------------------------------------------------- */
+var PICTURES = [];
+
+(function () {
+  var pgrid = document.getElementById("picture-grid");
+  if (!pgrid) return;
+  var list = PICTURES.filter(function (p) { return photoUrl(p); });
+  if (!list.length) {
+    ["#E8508F", "#18A9C4", "#1FA971", "#FFC93C"].forEach(function (tint) {
+      var card = el("div", "card");
+      var photo = el("div", "photo");
+      photo.style.setProperty("--tint", tint);
+      photo.style.borderBottom = "0";
+      photo.appendChild(placeholder());
+      card.appendChild(photo);
+      pgrid.appendChild(card);
+    });
+    return;
+  }
+  list.forEach(function (p) {
+    var fig = el("figure", "shot");
+    var img = el("img");
+    img.src = photoUrl(p);
+    img.alt = str(p.caption, 160) || "A BuildBot Kids 3D print";
+    img.loading = "lazy";
+    fig.appendChild(img);
+    if (p.caption) fig.appendChild(el("figcaption", "", str(p.caption, 160)));
+    pgrid.appendChild(fig);
+  });
+})();
+
+/* Home page: swap the drawing for the hero video when one is set. */
+(function () {
+  var box = document.getElementById("hero-media");
+  var src = HERO_VIDEO ? videoSource(HERO_VIDEO) : null;
+  if (!box || !src) return;
+  box.textContent = "";
+  var head = el("div", "printer-head");
+  head.appendChild(el("span", "", "Watch"));
+  head.appendChild(el("span", "", "BuildBot Kids"));
+  box.appendChild(head);
+  box.appendChild(videoPlayer(src, "BuildBot Kids video", "hero-video"));
+})();
