@@ -238,7 +238,9 @@ function videoPlayer(src, title, cls) {
    PICTURES page. One line per picture:
    { img: "images/dragon.jpg", caption: "Green dragon, 6 inches tall" }
 ---------------------------------------------------------------- */
-var PICTURES = [];
+var PICTURES = [
+  { img: "images/picture-1.jpg", caption: "A 3D printed dragon, out and about." }
+];
 
 (function () {
   var pgrid = document.getElementById("picture-grid");
