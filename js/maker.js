@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    BuildBot Kids 3D Maker
-   Turns a picture into a printable 3D model (STL) in the browser.
-   Nothing is uploaded: the picture never leaves the visitor's device.
+   Turns a picture into a 3D preview in the browser. There is no
+   download: the visitor orders the print and emails the picture.
 
    ORDER_EMAIL is where the "Order this print" button sends people.
 ---------------------------------------------------------------- */
@@ -25,7 +25,7 @@
   var heightOut = document.getElementById("mk-height-out");
   var facts = document.getElementById("mk-facts");
   var statusEl = document.getElementById("mk-status");
-  var dlBtn = document.getElementById("mk-download");
+  var retryBtn = document.getElementById("mk-retry");
   var orderBtn = document.getElementById("mk-order");
   var modeInputs = document.querySelectorAll('input[name="mk-mode"]');
   var swatches = document.querySelectorAll(".mk-swatch");
@@ -247,28 +247,6 @@
     three.resize();
   }
 
-  /* ---------- STL ---------- */
-  function stlBlob(pos) {
-    var n = pos.length / 9, buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf), o = 84;
-    var head = "BuildBot Kids 3D Maker";
-    for (var c = 0; c < head.length; c++) dv.setUint8(c, head.charCodeAt(c));
-    dv.setUint32(80, n, true);
-    for (var t = 0; t < n; t++) {
-      var i = t * 9;
-      var ux = pos[i + 3] - pos[i], uy = pos[i + 4] - pos[i + 1], uz = pos[i + 5] - pos[i + 2];
-      var vx = pos[i + 6] - pos[i], vy = pos[i + 7] - pos[i + 1], vz = pos[i + 8] - pos[i + 2];
-      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-      var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-      dv.setFloat32(o, nx / len, true); dv.setFloat32(o + 4, ny / len, true); dv.setFloat32(o + 8, nz / len, true);
-      for (var k = 0; k < 9; k++) dv.setFloat32(o + 12 + k * 4, pos[i + k], true);
-      dv.setUint16(o + 48, 0, true);
-      o += 50;
-    }
-    return new Blob([buf], { type: "model/stl" });
-  }
-
-  function fileBase() { return (sourceName.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "my-model").slice(0, 40); }
-
   /* ---------- update loop ---------- */
   var MODE_NAMES = { solid: "Solid shape", raised: "Raised drawing", relief: "Photo relief" };
   var timer = null;
@@ -284,7 +262,6 @@
     try { model = build(); } catch (e) { model = null; }
     current = model;
     show(model);
-    dlBtn.disabled = !model;
     orderBtn.setAttribute("aria-disabled", model ? "false" : "true");
     if (!model) {
       facts.textContent = "";
@@ -293,11 +270,11 @@
     }
     var tris = model.positions.length / 9;
     facts.textContent = MODE_NAMES[kind] + " · " + model.w.toFixed(0) + " × " + model.d.toFixed(0) + " × " + model.h.toFixed(1) + " mm · " + tris.toLocaleString() + " triangles";
-    say(isExample ? "This is an example. Upload your own picture to make your model." : (three ? "Drag the model to turn it around." : "Your model is ready. The 3D preview isn't available in this browser, but you can still download it."));
-    var body = "Hi BuildBot Kids,\n\nI made a 3D model with the 3D Maker and would like it printed. I've attached the STL file I downloaded.\n\n" +
-      "Style: " + MODE_NAMES[kind] + "\nSize: " + model.w.toFixed(0) + " x " + model.d.toFixed(0) + " x " + model.h.toFixed(1) + " mm\n" +
+    say(isExample ? "This is an example. Upload your own picture to make your model." : (three ? "Drag the model to turn it around." : "Your model is ready, but the 3D preview isn't available in this browser."));
+    var body = "Hi BuildBot Kids,\n\nI used the 3D Maker and would like this printed. I've attached my picture" + (isExample ? "" : " (" + sourceName + ")") + ".\n\n" +
+      "Style: " + MODE_NAMES[kind] + "\nSize: " + model.w.toFixed(0) + " x " + model.d.toFixed(0) + " x " + model.h.toFixed(1) + " mm\nHeight setting: " + heightIn.value + " mm\nDetail setting: " + detailIn.value + (invertIn.checked ? "\nLight and dark flipped: yes" : "") + "\n" +
       "Color:\nQuantity:\nShipping address:\nMy email address:\nNotes:\n";
-    orderBtn.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Print my 3D Maker model") + "&body=" + encodeURIComponent(body);
+    orderBtn.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Print my 3D Maker picture") + "&body=" + encodeURIComponent(body);
   }
 
   /* ---------- loading pictures ---------- */
@@ -359,18 +336,7 @@
     });
   });
 
-  dlBtn.addEventListener("click", function () {
-    if (!current) return;
-    try {
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(stlBlob(current.positions));
-      a.download = "buildbotkids-" + fileBase() + ".stl";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-      say("Downloaded. Attach this STL file when you order your print.");
-    } catch (e) { say("The download didn't start. Try again, or use a different browser.", true); }
-  });
+  retryBtn.addEventListener("click", function () { fileInput.value = ""; fileInput.click(); });
   orderBtn.addEventListener("click", function (e) { if (!current) e.preventDefault(); });
 
   three = setupPreview();

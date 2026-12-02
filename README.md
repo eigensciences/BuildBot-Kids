@@ -12,7 +12,7 @@ Live at [www.buildbotkids.com](https://www.buildbotkids.com) · Instagram: [@bui
 | `shop.html` | Shop now |
 | `pictures.html` | Pictures |
 | `videos.html` | Video collection |
-| `make.html` | 3D Maker: turns a picture into a 3D model (STL) in the browser |
+| `make.html` | 3D Maker: shows a picture as a 3D preview in the browser (no download) |
 | `custom.html` | Custom prints, print your own design, picture to 3D print |
 | `community.html` | Giving back to the community |
 | `about.html` | About and contact |
