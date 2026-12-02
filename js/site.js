@@ -166,13 +166,45 @@ swatches.forEach(function (s) {
 /* ---------------------------------------------------------------
    VIDEOS. One line per video:
    { title: "Printing a dragon", blurb: "Short description.", collection: "Print time-lapses", youtube: "VIDEO_ID" }
+   poster: "videos/name.jpg" is the still picture shown before the video plays (optional).
    Use youtube: "the 11-character id from the YouTube link"
    or  file: "videos/name.mp4" for a video stored in the videos folder.
    HERO_VIDEO is the video on the home page, written the same way
    (a YouTube id or "videos/name.mp4"). Leave "" to show the drawing.
 ---------------------------------------------------------------- */
-var HERO_VIDEO = "";
-var VIDEOS = [];
+var HERO_VIDEO = "videos/timelapse-16.mp4";
+var VIDEOS = [
+  { title: "Green and red dragon", collection: "Print time-lapses", file: "videos/timelapse-17.mp4", poster: "videos/timelapse-17.jpg" },
+  { title: "Snowmen", collection: "Print time-lapses", file: "videos/timelapse-16.mp4", poster: "videos/timelapse-16.jpg" },
+  { title: "Red dragon", collection: "Print time-lapses", file: "videos/timelapse-15.mp4", poster: "videos/timelapse-15.jpg" },
+  { title: "Gold warrior figure", collection: "Print time-lapses", file: "videos/timelapse-01.mp4", poster: "videos/timelapse-01.jpg" },
+  { title: "Red and white Christmas trees", collection: "Print time-lapses", file: "videos/timelapse-19.mp4", poster: "videos/timelapse-19.jpg" },
+  { title: "Red and white round boxes", collection: "Print time-lapses", file: "videos/timelapse-22.mp4", poster: "videos/timelapse-22.jpg" },
+  { title: "Cookie minis", collection: "Print time-lapses", file: "videos/timelapse-21.mp4", poster: "videos/timelapse-21.jpg" },
+  { title: "Holiday minis", collection: "Print time-lapses", file: "videos/timelapse-20.mp4", poster: "videos/timelapse-20.jpg" },
+  { title: "Blue cups", collection: "Print time-lapses", file: "videos/timelapse-03.mp4", poster: "videos/timelapse-03.jpg" },
+  { title: "Red cups", collection: "Print time-lapses", file: "videos/timelapse-04.mp4", poster: "videos/timelapse-04.jpg" },
+  { title: "Blue ornament", collection: "Print time-lapses", file: "videos/timelapse-24.mp4", poster: "videos/timelapse-24.jpg" },
+  { title: "Red ornament", collection: "Print time-lapses", file: "videos/timelapse-25.mp4", poster: "videos/timelapse-25.jpg" },
+  { title: "Grey ornament", collection: "Print time-lapses", file: "videos/timelapse-26.mp4", poster: "videos/timelapse-26.jpg" },
+  { title: "Blue and white striped print", collection: "Print time-lapses", file: "videos/timelapse-28.mp4", poster: "videos/timelapse-28.jpg" },
+  { title: "Two-color print in red and green", collection: "Print time-lapses", file: "videos/timelapse-05.mp4", poster: "videos/timelapse-05.jpg" },
+  { title: "Small gold figure", collection: "Print time-lapses", file: "videos/timelapse-02.mp4", poster: "videos/timelapse-02.jpg" },
+  { title: "Name plaque", collection: "Print time-lapses", file: "videos/timelapse-07.mp4", poster: "videos/timelapse-07.jpg" },
+  { title: "Red and black badges", collection: "Print time-lapses", file: "videos/timelapse-13.mp4", poster: "videos/timelapse-13.jpg" },
+  { title: "Blue trays", collection: "Print time-lapses", file: "videos/timelapse-18.mp4", poster: "videos/timelapse-18.jpg" },
+  { title: "Red rings", collection: "Print time-lapses", file: "videos/timelapse-23.mp4", poster: "videos/timelapse-23.jpg" },
+  { title: "Brown stand", collection: "Print time-lapses", file: "videos/timelapse-08.mp4", poster: "videos/timelapse-08.jpg" },
+  { title: "Tall white part", collection: "Print time-lapses", file: "videos/timelapse-09.mp4", poster: "videos/timelapse-09.jpg" },
+  { title: "Blue and white striped print, take two", collection: "Print time-lapses", file: "videos/timelapse-29.mp4", poster: "videos/timelapse-29.jpg" },
+  { title: "Blue and white striped print, take three", collection: "Print time-lapses", file: "videos/timelapse-30.mp4", poster: "videos/timelapse-30.jpg" },
+  { title: "White part", collection: "Print time-lapses", file: "videos/timelapse-06.mp4", poster: "videos/timelapse-06.jpg" },
+  { title: "Small gold pieces", collection: "Print time-lapses", file: "videos/timelapse-10.mp4", poster: "videos/timelapse-10.jpg" },
+  { title: "Small yellow piece", collection: "Print time-lapses", file: "videos/timelapse-27.mp4", poster: "videos/timelapse-27.jpg" },
+  { title: "White panels", collection: "Print time-lapses", file: "videos/timelapse-11.mp4", poster: "videos/timelapse-11.jpg" },
+  { title: "White sign panels", collection: "Print time-lapses", file: "videos/timelapse-12.mp4", poster: "videos/timelapse-12.jpg" },
+  { title: "Color-shift lettering", collection: "Print time-lapses", file: "videos/timelapse-14.mp4", poster: "videos/timelapse-14.jpg" }
+];
 var VIDEO_PLACEHOLDERS = [
   { title: "Print time-lapses", blurb: "Watch a print grow from the first layer to the last.", tint: "#18A9C4" },
   { title: "Design demos", blurb: "See how an idea becomes a 3D model on screen.", tint: "#E8508F" },
@@ -182,7 +214,10 @@ var VIDEO_PLACEHOLDERS = [
 function videoSource(v) {
   if (typeof v === "string") v = /^videos\//.test(v) ? { file: v } : { youtube: v };
   if (v && typeof v.youtube === "string" && /^[A-Za-z0-9_-]{11}$/.test(v.youtube)) return { kind: "youtube", url: "https://www.youtube-nocookie.com/embed/" + v.youtube };
-  if (v && typeof v.file === "string" && /^videos\/[A-Za-z0-9_.-]+\.(mp4|webm)$/.test(v.file)) return { kind: "file", url: v.file };
+  if (v && typeof v.file === "string" && /^videos\/[A-Za-z0-9_.-]+\.(mp4|webm)$/.test(v.file)) {
+    var poster = typeof v.poster === "string" && /^videos\/[A-Za-z0-9_.-]+\.jpg$/.test(v.poster) ? v.poster : "";
+    return { kind: "file", url: v.file, poster: poster };
+  }
   return null;
 }
 function videoPlayer(src, title, cls) {
@@ -198,7 +233,8 @@ function videoPlayer(src, title, cls) {
     n = el("video", cls);
     n.src = src.url;
     n.controls = true;
-    n.preload = "metadata";
+    n.preload = src.poster ? "none" : "metadata";
+    if (src.poster) n.poster = src.poster;
     n.playsInline = true;
     n.setAttribute("aria-label", title);
   }
@@ -275,8 +311,10 @@ var PICTURES = [];
   if (!box || !src) return;
   box.textContent = "";
   var head = el("div", "printer-head");
-  head.appendChild(el("span", "", "Watch"));
-  head.appendChild(el("span", "", "BuildBot Kids"));
+  head.appendChild(el("span", "", "Print time-lapse"));
+  head.appendChild(el("span", "", "Snowmen"));
   box.appendChild(head);
-  box.appendChild(videoPlayer(src, "BuildBot Kids video", "hero-video"));
+  var player = videoPlayer(src, "A BuildBot Kids print time-lapse", "hero-video");
+  if (src.kind === "file") { player.muted = true; player.loop = true; player.autoplay = true; player.preload = "auto"; }
+  box.appendChild(player);
 })();
