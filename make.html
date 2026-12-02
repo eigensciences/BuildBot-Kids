@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Maker | BuildBot Kids</title>
+<meta name="description" content="Turn a drawing or picture into a 3D model in your browser, preview it, and order a 3D print from BuildBot Kids.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="belt" role="note" aria-label="Christmas items coming soon. Grab them before they're gone.">
+  <div class="belt-track" aria-hidden="true"><div class="belt-group"><span>Christmas items coming soon</span><span>Grab them before they're gone</span><span>Christmas items coming soon</span><span>Grab them before they're gone</span><span>Christmas items coming soon</span><span>Grab them before they're gone</span><span>Christmas items coming soon</span><span>Grab them before they're gone</span></div><div class="belt-group"><span>Christmas items coming soon</span><span>Grab them before they're gone</span><span>Christmas items coming soon</span><span>Grab them before they're gone</span><span>Christmas items coming soon</span><span>Grab them before they're gone</span><span>Christmas items coming soon</span><span>Grab them before they're gone</span></div></div>
+</div>
+
+<header class="site">
+  <div class="topbar">
+    <div class="wrap topbar-row">
+      <span>3D Printing · Creativity · Design · STEM</span>
+      <span class="topbar-right">Custom prints made to order and shipped to your home</span>
+    </div>
+  </div>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="BuildBot Kids home">
+      <img class="brand-logo" src="images/logo.png" alt="BuildBot Kids, 3D printing, est. 2026" width="502" height="331">
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>Menu
+    </button>
+    <nav class="links" id="site-nav" aria-label="Main">
+      <div class="links-main">
+        <a href="index.html">Home</a>
+        <a href="pictures.html">Pictures</a>
+        <a href="videos.html">Videos</a>
+        <a href="make.html" aria-current="page">3D Maker</a>
+        <a href="custom.html">Custom orders</a>
+        <a href="community.html">Community</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="links-cta">
+        <a class="icon-btn" href="https://www.instagram.com/buildbotkids/" aria-label="BuildBot Kids on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a>
+        <a class="btn primary small" href="shop.html">Shop now</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section id="maker">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">3D Maker</p>
+        <h1 class="page-title">Turn your picture into a 3D model</h1>
+        <p class="lede">Upload a drawing or a picture, see it in 3D, then send it to us to print. It won't be an exact copy of the picture, but you'll see what we'd print before you order.</p>
+      </div>
+
+      <div class="maker">
+        <div class="maker-controls">
+          <div class="mk-step">
+            <h2><span>1</span>Upload your picture</h2>
+            <label class="mk-drop" id="mk-drop" for="mk-file">
+              <canvas id="mk-thumb" width="120" height="120" aria-hidden="true"></canvas>
+              <span class="mk-drop-text"><strong>Choose a picture</strong> or drop one here<small id="mk-thumb-note">Example picture</small></span>
+              <input id="mk-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
+            </label>
+            <p class="mk-hint">Dark drawings on white paper work best. Your picture stays on your device.</p>
+          </div>
+
+          <div class="mk-step">
+            <h2><span>2</span>Pick a style</h2>
+            <div class="mk-modes" role="radiogroup" aria-label="Model style">
+              <label class="mk-mode"><input type="radio" name="mk-mode" id="mk-mode-solid" value="solid" checked><span><strong>Solid shape</strong><small>Your drawing's outline becomes a solid piece. Good for keychains and toys.</small></span></label>
+              <label class="mk-mode"><input type="radio" name="mk-mode" id="mk-mode-raised" value="raised"><span><strong>Raised drawing</strong><small>Your lines stand up on a flat plate. Good for signs and stamps.</small></span></label>
+              <label class="mk-mode"><input type="radio" name="mk-mode" id="mk-mode-relief" value="relief"><span><strong>Photo relief</strong><small>Dark parts of a photo rise up into a bumpy plaque.</small></span></label>
+            </div>
+          </div>
+
+          <div class="mk-step">
+            <h2><span>3</span>Adjust it</h2>
+            <label class="mk-range" for="mk-size"><span>Size (longest side)<output id="mk-size-out" for="mk-size"></output></span><input id="mk-size" type="range" min="30" max="200" step="5" value="80"></label>
+            <label class="mk-range" for="mk-height"><span>Height<output id="mk-height-out" for="mk-height"></output></span><input id="mk-height" type="range" min="1" max="20" step="0.5" value="4"></label>
+            <label class="mk-range" id="mk-detail-row" for="mk-detail"><span>Detail<small>Slide if lines are missing or the paper shows up</small></span><input id="mk-detail" type="range" min="15" max="90" step="1" value="55"></label>
+            <label class="mk-check" for="mk-invert"><input id="mk-invert" type="checkbox"> Flip light and dark</label>
+            <div class="mk-colors" role="group" aria-label="Preview color">
+              <span>Color</span>
+              <button class="mk-swatch" type="button" id="mk-c-aqua" style="--c:#18A9C4" data-color="#18A9C4" aria-pressed="true" aria-label="Aqua"></button>
+              <button class="mk-swatch" type="button" id="mk-c-pink" style="--c:#E8508F" data-color="#E8508F" aria-pressed="false" aria-label="Pink"></button>
+              <button class="mk-swatch" type="button" id="mk-c-green" style="--c:#1FA971" data-color="#1FA971" aria-pressed="false" aria-label="Green"></button>
+              <button class="mk-swatch" type="button" id="mk-c-yellow" style="--c:#FFC93C" data-color="#FFC93C" aria-pressed="false" aria-label="Yellow"></button>
+              <button class="mk-swatch" type="button" id="mk-c-lilac" style="--c:#B79CF2" data-color="#B79CF2" aria-pressed="false" aria-label="Lilac"></button>
+              <button class="mk-swatch" type="button" id="mk-c-white" style="--c:#F2F4F5" data-color="#F2F4F5" aria-pressed="false" aria-label="White"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="maker-preview">
+          <div class="printer-head"><span>Your 3D model</span><span id="mk-facts"></span></div>
+          <div class="maker-stage" id="maker-stage" role="img" aria-label="3D preview of your model"></div>
+          <p class="mk-status" id="mk-status" role="status"></p>
+          <div class="mk-step mk-order">
+            <h2><span>4</span>Happy with it? Order your print</h2>
+            <ol class="send-list">
+              <li>Download your 3D model.</li>
+              <li>Email it to us with your color and shipping address.</li>
+              <li>We reply with a price and a payment link. Once you pay, we print it and ship it to you.</li>
+            </ol>
+            <div class="cta-row">
+              <button class="btn ghost" id="mk-download" type="button">Download 3D model (STL)</button>
+              <a class="btn primary" id="mk-order" href="custom.html#photo">Order this print</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">Want a full all-round copy of a toy or a figure? That needs a model built by hand. <a href="custom.html#photo">Send us your picture</a> and we'll build it for you.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <div>
+        <h2>Got an idea? Let's print it.</h2>
+        <p>Send us an idea, a 3D file or a picture, and we'll turn it into something you can hold.</p>
+      </div>
+      <a class="btn primary" href="custom.html">Start a custom order</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="BuildBot Kids home"><img src="images/logo.png" alt="BuildBot Kids, 3D printing, est. 2026" width="502" height="331" loading="lazy"></a>
+        <p>Turning imagination into real objects. A 3D printing business created by two kids, est. 2026.</p>
+        <div class="footer-social">
+          <a class="icon-btn" href="https://www.instagram.com/buildbotkids/" aria-label="BuildBot Kids on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="mailto:gaurav.sharmapsit@gmail.com" aria-label="Email BuildBot Kids"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop now</a>
+        <a href="pictures.html">Pictures</a>
+        <a href="videos.html">Videos</a>
+        <a href="community.html">Community</a>
+        <a href="about.html">About</a>
+      </nav>
+      <nav class="footer-col" aria-label="Custom orders">
+        <h3>Custom orders</h3>
+        <a href="custom.html">Custom prints</a>
+        <a href="custom.html#print">Print your own design</a>
+        <a href="custom.html#photo">Picture to 3D print</a>
+        <a href="make.html">3D Maker</a>
+        <a href="shop.html#how">How it works</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Get in touch</h3>
+        <a href="https://www.instagram.com/buildbotkids/">Instagram: @buildbotkids</a>
+        <a class="footer-mail" href="mailto:gaurav.sharmapsit@gmail.com">gaurav.sharmapsit@gmail.com</a>
+        <p>Orders and questions go through Instagram messages or email.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BuildBot Kids · Created by two kids</span>
+      <span>3D Printing · Creativity · Design · STEM</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/maker.js"></script>
+</body>
+</html>

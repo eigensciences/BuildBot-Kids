@@ -12,10 +12,12 @@ Live at [www.buildbotkids.com](https://www.buildbotkids.com) · Instagram: [@bui
 | `shop.html` | Shop now |
 | `pictures.html` | Pictures |
 | `videos.html` | Video collection |
+| `make.html` | 3D Maker: turns a picture into a 3D model (STL) in the browser |
 | `custom.html` | Custom prints, print your own design, picture to 3D print |
 | `community.html` | Giving back to the community |
 | `about.html` | About and contact |
 | `css/site.css` | Styles shared by every page |
+| `js/maker.js` | The 3D Maker's code. `ORDER_EMAIL` at the top is where orders are sent |
 | `js/site.js` | Shop listings, videos and pictures lists, shared script |
 | `images/` | Photos and the logo |
 | `videos/` | Video files (optional; YouTube links also work) |
