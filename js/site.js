@@ -318,3 +318,14 @@ var PICTURES = [];
   if (src.kind === "file") { player.muted = true; player.loop = true; player.autoplay = true; player.preload = "auto"; }
   box.appendChild(player);
 })();
+
+/* Header: Menu button on small screens. */
+(function () {
+  var btn = document.getElementById("nav-toggle");
+  var head = document.querySelector("header.site");
+  if (!btn || !head) return;
+  btn.addEventListener("click", function () {
+    var open = head.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();

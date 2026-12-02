@@ -18,19 +18,32 @@
 </div>
 
 <header class="site">
+  <div class="topbar">
+    <div class="wrap topbar-row">
+      <span>3D Printing · Creativity · Design · STEM</span>
+      <span class="topbar-right">Custom prints made to order and shipped to your home</span>
+    </div>
+  </div>
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="BuildBot Kids home">
       <img class="brand-logo" src="images/logo.png" alt="BuildBot Kids, 3D printing, est. 2026" width="502" height="331">
     </a>
-    <nav class="links" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="shop.html">Shop now</a>
-      <a href="pictures.html">Pictures</a>
-      <a href="videos.html">Videos</a>
-      <a href="custom.html">Custom orders</a>
-      <a href="community.html">Community</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a class="btn primary small" href="https://www.instagram.com/buildbotkids/">Instagram</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>Menu
+    </button>
+    <nav class="links" id="site-nav" aria-label="Main">
+      <div class="links-main">
+        <a href="index.html">Home</a>
+        <a href="pictures.html">Pictures</a>
+        <a href="videos.html">Videos</a>
+        <a href="custom.html">Custom orders</a>
+        <a href="community.html">Community</a>
+        <a href="about.html" aria-current="page">About</a>
+      </div>
+      <div class="links-cta">
+        <a class="icon-btn" href="https://www.instagram.com/buildbotkids/" aria-label="BuildBot Kids on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a>
+        <a class="btn primary small" href="shop.html">Shop now</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -56,18 +69,51 @@
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 BuildBot Kids · Created by two kids</span>
-    <nav class="socials" aria-label="Pages and social media">
-      <a href="shop.html">Shop now</a>
-      <a href="pictures.html">Pictures</a>
-      <a href="videos.html">Videos</a>
-      <a href="custom.html">Custom orders</a>
-      <a href="community.html">Community</a>
-      <a href="about.html">About</a>
-      <a href="https://www.instagram.com/buildbotkids/">Instagram</a>
-    </nav>
+    <div class="footer-cta">
+      <div>
+        <h2>Got an idea? Let's print it.</h2>
+        <p>Send us an idea, a 3D file or a picture, and we'll turn it into something you can hold.</p>
+      </div>
+      <a class="btn primary" href="custom.html">Start a custom order</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="BuildBot Kids home"><img src="images/logo.png" alt="BuildBot Kids, 3D printing, est. 2026" width="502" height="331" loading="lazy"></a>
+        <p>Turning imagination into real objects. A 3D printing business created by two kids, est. 2026.</p>
+        <div class="footer-social">
+          <a class="icon-btn" href="https://www.instagram.com/buildbotkids/" aria-label="BuildBot Kids on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="mailto:gaurav.sharmapsit@gmail.com" aria-label="Email BuildBot Kids"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop now</a>
+        <a href="pictures.html">Pictures</a>
+        <a href="videos.html">Videos</a>
+        <a href="community.html">Community</a>
+        <a href="about.html">About</a>
+      </nav>
+      <nav class="footer-col" aria-label="Custom orders">
+        <h3>Custom orders</h3>
+        <a href="custom.html">Custom prints</a>
+        <a href="custom.html#print">Print your own design</a>
+        <a href="custom.html#photo">Picture to 3D print</a>
+        <a href="shop.html#how">How it works</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Get in touch</h3>
+        <a href="https://www.instagram.com/buildbotkids/">Instagram: @buildbotkids</a>
+        <a class="footer-mail" href="mailto:gaurav.sharmapsit@gmail.com">gaurav.sharmapsit@gmail.com</a>
+        <p>Orders and questions go through Instagram messages or email.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BuildBot Kids · Created by two kids</span>
+      <span>3D Printing · Creativity · Design · STEM</span>
+    </div>
   </div>
 </footer>
 
