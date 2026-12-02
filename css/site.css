@@ -330,3 +330,30 @@ header.site { box-shadow: 0 6px 24px -18px rgba(15, 58, 77, .45); }
 .mk-order { border: 0; padding: 14px 0 0; border-top: 1px solid var(--line); border-radius: 0; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
 @media (max-width: 900px) { .maker { grid-template-columns: 1fr; } .maker-preview { position: static; order: -1; } }
+
+/* ==========================================================
+   CHRISTMAS THEME (seasonal). Delete this whole block, and the
+   "Christmas snow" part of js/site.js, to go back to pink and aqua.
+   ========================================================== */
+:root {
+  --accent: #C81E2D;
+  --pink: #C81E2D;
+  --blue: #1B7A4B;
+  --aqua: #1FA971;
+  --plate: #0F4A36;
+  --pink-soft: #FDECEC;
+  --aqua-soft: #E6F5EC;
+  --line: #DCE9E2;
+  --soft: #F5FAF7;
+}
+.btn.primary:hover { background: #A51723; }
+.belt { background: #C81E2D; }
+.belt-group span::after { content: "\2744"; width: auto; height: auto; background: none; opacity: .9; font-size: 0.9rem; }
+header.site::after { content: ""; display: block; height: 6px; background: repeating-linear-gradient(135deg, #C81E2D 0 12px, #FFFFFF 12px 24px, #1B7A4B 24px 36px, #FFFFFF 36px 48px); }
+.topbar { color: #E3F3EA; }
+.tape li::before { background: #C81E2D; }
+.tape li:nth-child(even)::before { background: #1FA971; }
+.custom .eyebrow { color: #FFD9A0; }
+.site-footer { background-image: radial-gradient(60rem 18rem at 50% 0%, rgba(255, 255, 255, .07), transparent 70%); }
+.footer-cta h2::before { content: "\1F384  "; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }

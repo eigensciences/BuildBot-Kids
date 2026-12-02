@@ -142,11 +142,18 @@ tabs.forEach(function (t) {
   document.getElementById("layer-count").textContent = "Layer " + N + " of " + N;
 })();
 
-/* Christmas popup: shown each time the site opens. */
+/* Christmas popup: shown once a day. */
 (function () {
   var pop = document.getElementById("xmas-pop");
   if (!pop) return;
-  function close() { pop.hidden = true; document.removeEventListener("keydown", onKey); }
+  /* Show it once a day per visitor, not on every visit. */
+  var today = new Date().toISOString().slice(0, 10);
+  try { if (localStorage.getItem("bbk-xmas-pop") === today) { pop.hidden = true; return; } } catch (e) {}
+  function close() {
+    pop.hidden = true;
+    document.removeEventListener("keydown", onKey);
+    try { localStorage.setItem("bbk-xmas-pop", today); } catch (e) {}
+  }
   function onKey(e) { if (e.key === "Escape") close(); }
   document.getElementById("xmas-x").addEventListener("click", close);
   document.getElementById("xmas-close").addEventListener("click", close);
@@ -328,4 +335,40 @@ var PICTURES = [];
     var open = head.classList.toggle("open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   });
+})();
+
+/* Christmas snow (seasonal): gentle falling snow on every page. */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.createElement("canvas");
+  c.id = "snow";
+  c.setAttribute("aria-hidden", "true");
+  document.body.appendChild(c);
+  var ctx = c.getContext("2d"), w = 0, h = 0, flakes = [];
+  function size() {
+    w = c.width = window.innerWidth;
+    h = c.height = window.innerHeight;
+    var want = Math.min(70, Math.round(w / 22));
+    while (flakes.length < want) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1.5 + Math.random() * 2.5, v: 0.35 + Math.random() * 0.8, p: Math.random() * 6.3 });
+    flakes.length = want;
+  }
+  window.addEventListener("resize", size);
+  size();
+  (function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v;
+      f.x += Math.sin((t || 0) / 1400 + f.p) * 0.35;
+      if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.3);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.strokeStyle = "rgba(130, 175, 200, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.fill();
+      ctx.stroke();
+    }
+    requestAnimationFrame(frame);
+  })();
 })();
