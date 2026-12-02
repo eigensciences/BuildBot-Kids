@@ -174,36 +174,36 @@ swatches.forEach(function (s) {
 ---------------------------------------------------------------- */
 var HERO_VIDEO = "videos/timelapse-16.mp4";
 var VIDEOS = [
-  { title: "Green and red dragon", collection: "Print time-lapses", file: "videos/timelapse-17.mp4", poster: "videos/timelapse-17.jpg" },
-  { title: "Snowmen", collection: "Print time-lapses", file: "videos/timelapse-16.mp4", poster: "videos/timelapse-16.jpg" },
-  { title: "Red dragon", collection: "Print time-lapses", file: "videos/timelapse-15.mp4", poster: "videos/timelapse-15.jpg" },
-  { title: "Gold warrior figure", collection: "Print time-lapses", file: "videos/timelapse-01.mp4", poster: "videos/timelapse-01.jpg" },
-  { title: "Red and white Christmas trees", collection: "Print time-lapses", file: "videos/timelapse-19.mp4", poster: "videos/timelapse-19.jpg" },
-  { title: "Red and white round boxes", collection: "Print time-lapses", file: "videos/timelapse-22.mp4", poster: "videos/timelapse-22.jpg" },
-  { title: "Cookie minis", collection: "Print time-lapses", file: "videos/timelapse-21.mp4", poster: "videos/timelapse-21.jpg" },
-  { title: "Holiday minis", collection: "Print time-lapses", file: "videos/timelapse-20.mp4", poster: "videos/timelapse-20.jpg" },
-  { title: "Blue cups", collection: "Print time-lapses", file: "videos/timelapse-03.mp4", poster: "videos/timelapse-03.jpg" },
-  { title: "Red cups", collection: "Print time-lapses", file: "videos/timelapse-04.mp4", poster: "videos/timelapse-04.jpg" },
-  { title: "Blue ornament", collection: "Print time-lapses", file: "videos/timelapse-24.mp4", poster: "videos/timelapse-24.jpg" },
-  { title: "Red ornament", collection: "Print time-lapses", file: "videos/timelapse-25.mp4", poster: "videos/timelapse-25.jpg" },
-  { title: "Grey ornament", collection: "Print time-lapses", file: "videos/timelapse-26.mp4", poster: "videos/timelapse-26.jpg" },
-  { title: "Blue and white striped print", collection: "Print time-lapses", file: "videos/timelapse-28.mp4", poster: "videos/timelapse-28.jpg" },
-  { title: "Two-color print in red and green", collection: "Print time-lapses", file: "videos/timelapse-05.mp4", poster: "videos/timelapse-05.jpg" },
-  { title: "Small gold figure", collection: "Print time-lapses", file: "videos/timelapse-02.mp4", poster: "videos/timelapse-02.jpg" },
-  { title: "Name plaque", collection: "Print time-lapses", file: "videos/timelapse-07.mp4", poster: "videos/timelapse-07.jpg" },
-  { title: "Red and black badges", collection: "Print time-lapses", file: "videos/timelapse-13.mp4", poster: "videos/timelapse-13.jpg" },
-  { title: "Blue trays", collection: "Print time-lapses", file: "videos/timelapse-18.mp4", poster: "videos/timelapse-18.jpg" },
-  { title: "Red rings", collection: "Print time-lapses", file: "videos/timelapse-23.mp4", poster: "videos/timelapse-23.jpg" },
-  { title: "Brown stand", collection: "Print time-lapses", file: "videos/timelapse-08.mp4", poster: "videos/timelapse-08.jpg" },
-  { title: "Tall white part", collection: "Print time-lapses", file: "videos/timelapse-09.mp4", poster: "videos/timelapse-09.jpg" },
-  { title: "Blue and white striped print, take two", collection: "Print time-lapses", file: "videos/timelapse-29.mp4", poster: "videos/timelapse-29.jpg" },
-  { title: "Blue and white striped print, take three", collection: "Print time-lapses", file: "videos/timelapse-30.mp4", poster: "videos/timelapse-30.jpg" },
-  { title: "White part", collection: "Print time-lapses", file: "videos/timelapse-06.mp4", poster: "videos/timelapse-06.jpg" },
-  { title: "Small gold pieces", collection: "Print time-lapses", file: "videos/timelapse-10.mp4", poster: "videos/timelapse-10.jpg" },
-  { title: "Small yellow piece", collection: "Print time-lapses", file: "videos/timelapse-27.mp4", poster: "videos/timelapse-27.jpg" },
-  { title: "White panels", collection: "Print time-lapses", file: "videos/timelapse-11.mp4", poster: "videos/timelapse-11.jpg" },
-  { title: "White sign panels", collection: "Print time-lapses", file: "videos/timelapse-12.mp4", poster: "videos/timelapse-12.jpg" },
-  { title: "Color-shift lettering", collection: "Print time-lapses", file: "videos/timelapse-14.mp4", poster: "videos/timelapse-14.jpg" }
+  { title: "Fang the Fearsome Dragon", collection: "Print time-lapses", file: "videos/timelapse-17.mp4", poster: "videos/timelapse-17.jpg" },
+  { title: "The Giggling Snowman Squad", collection: "Print time-lapses", file: "videos/timelapse-16.mp4", poster: "videos/timelapse-16.jpg" },
+  { title: "Blaze the BuildBot Dragon", collection: "Print time-lapses", file: "videos/timelapse-15.mp4", poster: "videos/timelapse-15.jpg" },
+  { title: "The Mighty Spartan", collection: "Print time-lapses", file: "videos/timelapse-01.mp4", poster: "videos/timelapse-01.jpg" },
+  { title: "Twinkle Trees", collection: "Print time-lapses", file: "videos/timelapse-19.mp4", poster: "videos/timelapse-19.jpg" },
+  { title: "Peppermint Treasure Boxes", collection: "Print time-lapses", file: "videos/timelapse-22.mp4", poster: "videos/timelapse-22.jpg" },
+  { title: "The Cookie Crew", collection: "Print time-lapses", file: "videos/timelapse-21.mp4", poster: "videos/timelapse-21.jpg" },
+  { title: "Holiday Mini Munchies", collection: "Print time-lapses", file: "videos/timelapse-20.mp4", poster: "videos/timelapse-20.jpg" },
+  { title: "Big Blue Cup Crew", collection: "Print time-lapses", file: "videos/timelapse-03.mp4", poster: "videos/timelapse-03.jpg" },
+  { title: "Red Rocket Cups", collection: "Print time-lapses", file: "videos/timelapse-04.mp4", poster: "videos/timelapse-04.jpg" },
+  { title: "Bubbles the Blue Ornament", collection: "Print time-lapses", file: "videos/timelapse-24.mp4", poster: "videos/timelapse-24.jpg" },
+  { title: "Rudy the Red Ornament", collection: "Print time-lapses", file: "videos/timelapse-25.mp4", poster: "videos/timelapse-25.jpg" },
+  { title: "Stormy the Grey Ornament", collection: "Print time-lapses", file: "videos/timelapse-26.mp4", poster: "videos/timelapse-26.jpg" },
+  { title: "Marvin the Macrophage", collection: "Print time-lapses", file: "videos/timelapse-28.mp4", poster: "videos/timelapse-28.jpg" },
+  { title: "Red and Green Mystery Machine", collection: "Print time-lapses", file: "videos/timelapse-05.mp4", poster: "videos/timelapse-05.jpg" },
+  { title: "Tiny Golden Hero", collection: "Print time-lapses", file: "videos/timelapse-02.mp4", poster: "videos/timelapse-02.jpg" },
+  { title: "Nameplate for Apex Mayor Gilbert", collection: "Print time-lapses", file: "videos/timelapse-07.mp4", poster: "videos/timelapse-07.jpg" },
+  { title: "Red and Black Power Badges", collection: "Print time-lapses", file: "videos/timelapse-13.mp4", poster: "videos/timelapse-13.jpg" },
+  { title: "Blue Treasure Trays", collection: "Print time-lapses", file: "videos/timelapse-18.mp4", poster: "videos/timelapse-18.jpg" },
+  { title: "Red Ring Parade", collection: "Print time-lapses", file: "videos/timelapse-23.mp4", poster: "videos/timelapse-23.jpg" },
+  { title: "The Chocolate Ramp", collection: "Print time-lapses", file: "videos/timelapse-08.mp4", poster: "videos/timelapse-08.jpg" },
+  { title: "The White Tower", collection: "Print time-lapses", file: "videos/timelapse-09.mp4", poster: "videos/timelapse-09.jpg" },
+  { title: "Marvin the Macrophage, Take Two", collection: "Print time-lapses", file: "videos/timelapse-29.mp4", poster: "videos/timelapse-29.jpg" },
+  { title: "Marvin the Macrophage, Take Three", collection: "Print time-lapses", file: "videos/timelapse-30.mp4", poster: "videos/timelapse-30.jpg" },
+  { title: "Oops! The Print That Broke", collection: "Print time-lapses", file: "videos/timelapse-06.mp4", poster: "videos/timelapse-06.jpg" },
+  { title: "Golden Anklet Charms", collection: "Print time-lapses", file: "videos/timelapse-10.mp4", poster: "videos/timelapse-10.jpg" },
+  { title: "Andy the Antibody", collection: "Print time-lapses", file: "videos/timelapse-27.mp4", poster: "videos/timelapse-27.jpg" },
+  { title: "White Panels", collection: "Print time-lapses", file: "videos/timelapse-11.mp4", poster: "videos/timelapse-11.jpg" },
+  { title: "White Sign Panels", collection: "Print time-lapses", file: "videos/timelapse-12.mp4", poster: "videos/timelapse-12.jpg" },
+  { title: "Mystic the Purple Dragon", collection: "Print time-lapses", file: "videos/timelapse-14.mp4", poster: "videos/timelapse-14.jpg" }
 ];
 var VIDEO_PLACEHOLDERS = [
   { title: "Print time-lapses", blurb: "Watch a print grow from the first layer to the last.", tint: "#18A9C4" },
@@ -312,7 +312,7 @@ var PICTURES = [];
   box.textContent = "";
   var head = el("div", "printer-head");
   head.appendChild(el("span", "", "Print time-lapse"));
-  head.appendChild(el("span", "", "Snowmen"));
+  head.appendChild(el("span", "", "The Giggling Snowman Squad"));
   box.appendChild(head);
   var player = videoPlayer(src, "A BuildBot Kids print time-lapse", "hero-video");
   if (src.kind === "file") { player.muted = true; player.loop = true; player.autoplay = true; player.preload = "auto"; }
