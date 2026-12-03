@@ -9,7 +9,10 @@
    VIDEOS and PICTURES: edit the lists further down.
 ---------------------------------------------------------------- */
 var DEFAULTS = [
-  { name: "Christmas Prints", blurb: "3D printed Christmas items for the tree, the table and the stocking.", price: "Coming soon", tint: "#1FA971", cta: "Ask us", category: "Christmas" },
+  { name: "Snowman Mug", blurb: "A smiling 3D printed snowman mug with a candy-cane handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-snowman-mug.jpg", tint: "#E8508F", category: "Christmas" },
+  { name: "Stocking Mug", blurb: "A red 3D printed Christmas stocking mug with a candy-cane handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-stocking-mug.jpg", tint: "#E8508F", category: "Christmas" },
+  { name: "Santa Mug", blurb: "A 3D printed Santa mug with a red handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-santa-mug.jpg", tint: "#E8508F", category: "Christmas" },
+  { name: "Christmas Tree Mug", blurb: "A green 3D printed Christmas tree mug with a candy-cane handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-christmas-tree-mug.jpg", tint: "#1FA971", category: "Christmas" },
   { name: "Advent Calendar", blurb: "A 3D printed Advent calendar to count down to Christmas.", price: "Coming soon", tint: "#E8508F", cta: "Ask us", category: "Christmas" },
   { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "", tint: "#E8508F", category: "Gifting" },
   { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "", tint: "#18A9C4" },
@@ -281,7 +284,21 @@ function videoPlayer(src, title, cls) {
    PICTURES page. One line per picture:
    { img: "images/dragon.jpg", caption: "Green dragon, 6 inches tall" }
 ---------------------------------------------------------------- */
-var PICTURES = [];
+var PICTURES = [
+  { img: "images/christmas-mugs-collection.jpg", caption: "The Christmas mug collection: Stocking, Santa, Christmas Tree and Snowman" },
+  { img: "images/snowman-mug-toppings.jpg", caption: "Snowman Mug: choose your topping" },
+  { img: "images/snowman-mug-set.jpg", caption: "Snowman Mug with all four toppings" },
+  { img: "images/santa-mug-set.jpg", caption: "Santa Mug with all four toppings" },
+  { img: "images/christmas-tree-mug-set.jpg", caption: "Christmas Tree Mug with all four toppings" },
+  { img: "images/snowman-mug-gingerbread.jpg", caption: "Snowman Mug with the gingerbread man topping" },
+  { img: "images/snowman-mug-whipped-cream.jpg", caption: "Snowman Mug with the whipped cream topping" },
+  { img: "images/snowman-mug-cookie.jpg", caption: "Snowman Mug with the chocolate chip cookie topping" },
+  { img: "images/snowman-mug-marshmallows.jpg", caption: "Snowman Mug with the marshmallow topping" },
+  { img: "images/stocking-mug-gingerbread.jpg", caption: "Stocking Mug with the gingerbread man topping" },
+  { img: "images/stocking-mug-whipped-cream.jpg", caption: "Stocking Mug with the whipped cream topping" },
+  { img: "images/stocking-mug-cookie.jpg", caption: "Stocking Mug with the chocolate chip cookie topping" },
+  { img: "images/stocking-mug-marshmallows.jpg", caption: "Stocking Mug with the marshmallow topping" }
+];
 
 (function () {
   var pgrid = document.getElementById("picture-grid");
