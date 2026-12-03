@@ -17,25 +17,25 @@ var COLLECTIONS = [
 ];
 
 var DEFAULTS = [
-  { name: "Snowman Mug", blurb: "Smiling snowman mug with a candy-cane handle.", price: "", img: "images/shop-snowman-mug.jpg", collection: "christmas-mugs", category: "Christmas",
-    options: [{ label: "Gingerbread man", img: "images/snowman-mug-gingerbread.jpg" }, { label: "Whipped cream", img: "images/snowman-mug-whipped-cream.jpg" }, { label: "Chocolate chip cookie", img: "images/snowman-mug-cookie.jpg" }, { label: "Marshmallows", img: "images/snowman-mug-marshmallows.jpg" }, { label: "All four toppings", img: "images/snowman-mug-toppings.jpg", wide: true }, { label: "Topping set", img: "images/snowman-mug-set.jpg", wide: true }] },
-  { name: "Stocking Mug", blurb: "Red Christmas stocking mug with a candy-cane handle.", price: "", img: "images/shop-stocking-mug.jpg", collection: "christmas-mugs", category: "Christmas",
-    options: [{ label: "Gingerbread man", img: "images/stocking-mug-gingerbread.jpg" }, { label: "Whipped cream", img: "images/stocking-mug-whipped-cream.jpg" }, { label: "Chocolate chip cookie", img: "images/stocking-mug-cookie.jpg" }, { label: "Marshmallows", img: "images/stocking-mug-marshmallows.jpg" }] },
-  { name: "Santa Mug", blurb: "Santa mug with a red handle.", price: "", img: "images/shop-santa-mug.jpg", collection: "christmas-mugs", category: "Christmas",
-    options: [{ label: "Gingerbread man", img: "images/shop-santa-mug.jpg" }, { label: "Topping set", img: "images/santa-mug-set.jpg", wide: true }] },
-  { name: "Christmas Tree Mug", blurb: "Green Christmas tree mug with a candy-cane handle.", price: "", img: "images/shop-christmas-tree-mug.jpg", collection: "christmas-mugs", category: "Christmas",
-    options: [{ label: "Whipped cream", img: "images/shop-christmas-tree-mug.jpg" }, { label: "Marshmallows", img: "images/christmas-tree-mug-marshmallows.jpg" }, { label: "Topping set", img: "images/christmas-tree-mug-set.jpg", wide: true }] },
-  { name: "Snowman Cup", blurb: "Smiling snowman with a red scarf and a marshmallow top.", price: "", img: "images/shop-snowman-cup.jpg", collection: "christmas", category: "Christmas" },
-  { name: "Ghost Cup", blurb: "White cup with a friendly ghost face.", price: "", img: "images/shop-ghost-cup.jpg", collection: "christmas", category: "Halloween" },
+  { name: "Snowman Mug", blurb: "Smiling snowman mug with a candy-cane handle.", price: "$10", img: "images/shop-snowman-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Gingerbread man", img: "images/shop-snowman-mug.jpg" }, { label: "Whipped cream", img: "images/snowman-mug-whipped-cream.jpg" }, { label: "Chocolate chip cookie", img: "images/snowman-mug-cookie.jpg" }, { label: "Marshmallows", img: "images/snowman-mug-marshmallows.jpg" }, { label: "All four toppings", img: "images/snowman-mug-toppings.jpg", wide: true }, { label: "Topping set", img: "images/snowman-mug-set.jpg", wide: true }] },
+  { name: "Stocking Mug", blurb: "Red Christmas stocking mug with a candy-cane handle.", price: "$10", img: "images/shop-stocking-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Gingerbread man", img: "images/shop-stocking-mug.jpg" }, { label: "Whipped cream", img: "images/stocking-mug-whipped-cream.jpg" }, { label: "Chocolate chip cookie", img: "images/stocking-mug-cookie.jpg" }, { label: "Marshmallows", img: "images/stocking-mug-marshmallows.jpg" }] },
+  { name: "Santa Mug", blurb: "Santa mug with a red handle.", price: "$10", img: "images/shop-santa-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Gingerbread man", img: "images/shop-santa-mug.jpg" }, { label: "Whipped cream" }, { label: "Chocolate chip cookie" }, { label: "Marshmallows" }, { label: "Topping set", img: "images/santa-mug-set.jpg", wide: true }] },
+  { name: "Christmas Tree Mug", blurb: "Green Christmas tree mug with a candy-cane handle.", price: "$10", img: "images/shop-christmas-tree-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Whipped cream", img: "images/shop-christmas-tree-mug.jpg" }, { label: "Marshmallows", img: "images/christmas-tree-mug-marshmallows.jpg" }, { label: "Chocolate chip cookie" }, { label: "Gingerbread man" }, { label: "Topping set", img: "images/christmas-tree-mug-set.jpg", wide: true }] },
+  { name: "Snowman Cup", blurb: "Smiling snowman with a red scarf and a marshmallow top.", price: "$10", img: "images/shop-snowman-cup.jpg", collection: "christmas", category: "Christmas" },
+  { name: "Ghost Cup", blurb: "White cup with a friendly ghost face.", price: "$10", img: "images/shop-ghost-cup.jpg", collection: "christmas", category: "Halloween" },
   { name: "Advent Calendar", blurb: "A 3D printed Advent calendar to count down to Christmas.", price: "Coming soon", tint: "#E8508F", cta: "Ask us", collection: "christmas", category: "Christmas" },
-  { name: "Dino Egg", blurb: "A little green dinosaur peeking out of its egg.", price: "", img: "images/shop-dino-egg.jpg", collection: "friends", category: "Gifting" },
-  { name: "Sleepy Bear", blurb: "A small bear with big eyes, lying down for a rest.", price: "", img: "images/shop-sleepy-bear.jpg", collection: "friends", category: "Gifting" },
-  { name: "Golden Capybara", blurb: "A golden capybara stretched out flat.", price: "", img: "images/shop-golden-capybara.jpg", collection: "friends", category: "Gifting" },
-  { name: "Smiley Coffee Cup", blurb: "A to-go cup with a gold sleeve and a happy face.", price: "", img: "images/shop-smiley-coffee-cup.jpg", collection: "friends", category: "Gifting" },
-  { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "", tint: "#E8508F", collection: "custom" },
-  { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "", tint: "#18A9C4", collection: "custom" },
-  { name: "Fidgets & Toys", blurb: "Wiggly, clicky toys that come off the printer ready to play.", price: "", tint: "#E8508F", collection: "custom" },
-  { name: "Educational Models", blurb: "Models you can hold, made for learning and school projects.", price: "", tint: "#18A9C4", collection: "custom" }
+  { name: "Dino Egg", blurb: "A little green dinosaur peeking out of its egg.", price: "$10", img: "images/shop-dino-egg.jpg", collection: "friends", category: "Gifting" },
+  { name: "Sleepy Bear", blurb: "A small bear with big eyes, lying down for a rest.", price: "$10", img: "images/shop-sleepy-bear.jpg", collection: "friends", category: "Gifting" },
+  { name: "Golden Capybara", blurb: "A golden capybara stretched out flat.", price: "$10", img: "images/shop-golden-capybara.jpg", collection: "friends", category: "Gifting" },
+  { name: "Smiley Coffee Cup", blurb: "A to-go cup with a gold sleeve and a happy face.", price: "$10", img: "images/shop-smiley-coffee-cup.jpg", collection: "friends", category: "Gifting" },
+  { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "Custom quote", cta: "Ask us", tint: "#E8508F", collection: "custom" },
+  { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "Custom quote", cta: "Ask us", tint: "#18A9C4", collection: "custom" },
+  { name: "Fidgets & Toys", blurb: "Wiggly, clicky toys that come off the printer ready to play.", price: "Custom quote", cta: "Ask us", tint: "#E8508F", collection: "custom" },
+  { name: "Educational Models", blurb: "Models you can hold, made for learning and school projects.", price: "Custom quote", cta: "Ask us", tint: "#18A9C4", collection: "custom" }
 ];
 var INSTAGRAM = "https://www.instagram.com/buildbotkids/";
 
@@ -64,13 +64,39 @@ function placeholder() {
 function payUrl(p) { return typeof p.pay === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/?=&%.]+$/.test(p.pay) ? p.pay : ""; }
 
 var grid = document.getElementById("shop-grid");
-/* One product card: picture, name, options, price, order button. */
+function slugOf(p) { return str(p.name, 60).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+function hasRealPrice(p) { return /^\$\d/.test(str(p.price, 24)); }
+function TOPPINGS(p) { return (Array.isArray(p.options) ? p.options : []).filter(function (o) { return o && o.label && !/set$|^all /i.test(o.label); }); }
+
+/* The row of option buttons. Picking one switches the picture when that option has its own. */
+function optionButtons(p, name, onPick) {
+  var opts = Array.isArray(p.options) ? p.options.filter(function (o) { return o && o.label; }) : [];
+  if (opts.length < 2) return null;
+  var box = el("div", "opts");
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label", "Options for " + name);
+  opts.forEach(function (o) {
+    var b = el("button", "opt", str(o.label, 30));
+    b.type = "button";
+    b.setAttribute("aria-pressed", o.img && o.img === p.img ? "true" : "false");
+    b.addEventListener("click", function () {
+      box.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      onPick(o);
+    });
+    box.appendChild(b);
+  });
+  return box;
+}
+
+/* One product card: picture, name, options, price, buttons. The picture and name open the product's own page. */
 function productCard(p) {
   var name = str(p.name, 60) || "Untitled print";
   var pay = payUrl(p);
-  var cta = str(p.cta, 16) || (pay ? "Buy now" : "Order now");
+  var page = "product.html#" + slugOf(p);
   var card = el("article", "card product");
-  var photo = el("div", "photo");
+  var photo = el("a", "photo");
+  photo.href = page;
+  photo.setAttribute("aria-label", "See " + name);
   photo.style.setProperty("--tint", safeTint(p.tint));
   var url = photoUrl(p), img = null;
   if (url) {
@@ -84,39 +110,32 @@ function productCard(p) {
     photo.appendChild(placeholder());
   }
   var body = el("div", "card-body");
-  body.appendChild(el("h3", "", name));
+  var h = el("h3"), link = el("a", "", name);
+  link.href = page;
+  h.appendChild(link);
+  body.appendChild(h);
   body.appendChild(el("p", "", str(p.blurb, 200)));
 
-  var opts = Array.isArray(p.options) ? p.options.filter(function (o) { return o && photoUrl(o); }) : [];
-  if (img && opts.length > 1) {
-    var box = el("div", "opts");
-    box.setAttribute("role", "group");
-    box.setAttribute("aria-label", "Options for " + name);
-    opts.forEach(function (o, n) {
-      var b = el("button", "opt", str(o.label, 30));
-      b.type = "button";
-      b.setAttribute("aria-pressed", n === 0 ? "true" : "false");
-      b.addEventListener("click", function () {
-        img.src = photoUrl(o);
-        img.alt = name + ", " + str(o.label, 30);
-        img.classList.toggle("wide", !!o.wide);
-        box.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      });
-      box.appendChild(b);
+  if (img) {
+    var box = optionButtons(p, name, function (o) {
+      if (!photoUrl(o)) return;
+      img.src = photoUrl(o);
+      img.alt = name + ", " + str(o.label, 30);
+      img.classList.toggle("wide", !!o.wide);
     });
-    body.appendChild(box);
+    if (box) body.appendChild(box);
   }
 
   var prices = el("div", "price-row");
   var price = str(p.price, 24);
-  prices.appendChild(el("span", price ? "price-now" : "price-now soon", price || "Price coming soon"));
-  if (price && p.was) prices.appendChild(el("s", "price-was", str(p.was, 24)));
+  prices.appendChild(el("span", hasRealPrice(p) ? "price-now" : "price-now soon", price || "Price coming soon"));
+  if (hasRealPrice(p) && p.was) prices.appendChild(el("s", "price-was", str(p.was, 24)));
+  if (hasRealPrice(p)) prices.appendChild(el("span", "price-plus", "+ shipping & tax"));
   body.appendChild(prices);
   body.appendChild(el("p", "ship", "3D printed to order · Ships to your home"));
-  var order = el("a", "btn primary small buy", cta);
-  order.href = pay || INSTAGRAM;
+  var order = el("a", "btn primary small buy", pay ? "Buy now" : "View details");
+  order.href = pay || page;
   if (pay) { order.target = "_blank"; order.rel = "noopener"; }
-  order.setAttribute("aria-label", cta + ": " + name + (pay ? ", secure checkout with Stripe" : " on Instagram"));
   body.appendChild(order);
   card.appendChild(photo);
   card.appendChild(body);
@@ -455,4 +474,141 @@ var PICTURES = [
     }
     requestAnimationFrame(frame);
   })();
+})();
+
+/* ---------------------------------------------------------------
+   PRODUCT PAGE (product.html#snowman-mug): one product with all of
+   its pictures, its options, its price and the order button.
+---------------------------------------------------------------- */
+(function () {
+  var host = document.getElementById("product-page");
+  if (!host) return;
+
+  function render() {
+    var slug = (location.hash || "").replace(/^#/, "");
+    var p = null;
+    DEFAULTS.forEach(function (x) { if (slugOf(x) === slug) p = x; });
+    host.textContent = "";
+    if (!p) {
+      var miss = el("div", "section-head");
+      miss.appendChild(el("h1", "page-title", "We couldn't find that product"));
+      var back = el("a", "btn primary", "Go to the shop");
+      back.href = "shop.html";
+      miss.appendChild(back);
+      host.appendChild(miss);
+      return;
+    }
+    var name = str(p.name, 60);
+    var coll = null;
+    COLLECTIONS.forEach(function (c) { if (c.id === p.collection) coll = c; });
+    document.title = name + " | BuildBot Kids";
+
+    var crumbs = el("nav", "crumbs");
+    crumbs.setAttribute("aria-label", "Breadcrumb");
+    var c1 = el("a", "", "Shop"); c1.href = "shop.html"; crumbs.appendChild(c1);
+    if (coll) { crumbs.appendChild(el("span", "", "›")); var c2 = el("a", "", coll.title); c2.href = "shop.html#c-" + coll.id; crumbs.appendChild(c2); }
+    crumbs.appendChild(el("span", "", "›"));
+    crumbs.appendChild(el("span", "here", name));
+    host.appendChild(crumbs);
+
+    var pd = el("div", "pd");
+
+    /* Pictures */
+    var pics = [], seen = {};
+    function addPic(o, label) { var u = photoUrl(o); if (u && !seen[u]) { seen[u] = 1; pics.push({ url: u, label: label, wide: !!o.wide }); } }
+    addPic(p, name);
+    (Array.isArray(p.options) ? p.options : []).forEach(function (o) { addPic(o, name + ", " + str(o.label, 30)); });
+    var gallery = el("div", "pd-gallery");
+    var main = el("div", "pd-main");
+    main.style.setProperty("--tint", safeTint(p.tint));
+    var big = null, thumbs = el("div", "pd-thumbs");
+    function showPic(k) {
+      if (!big || !pics[k]) return;
+      big.src = pics[k].url; big.alt = pics[k].label;
+      thumbs.querySelectorAll("button").forEach(function (b, n) { b.setAttribute("aria-pressed", n === k ? "true" : "false"); });
+    }
+    if (pics.length) {
+      big = el("img");
+      big.src = pics[0].url; big.alt = pics[0].label;
+      main.appendChild(big);
+      if (pics.length > 1) pics.forEach(function (pic, k) {
+        var b = el("button"); b.type = "button";
+        b.setAttribute("aria-label", "Show picture " + (k + 1) + ": " + pic.label);
+        b.setAttribute("aria-pressed", k === 0 ? "true" : "false");
+        var t = el("img"); t.src = pic.url; t.alt = ""; t.loading = "lazy";
+        b.appendChild(t);
+        b.addEventListener("click", function () { showPic(k); });
+        thumbs.appendChild(b);
+      });
+    } else {
+      main.appendChild(placeholder());
+    }
+    gallery.appendChild(main);
+    if (pics.length > 1) gallery.appendChild(thumbs);
+    pd.appendChild(gallery);
+
+    /* Details */
+    var info = el("div", "pd-info");
+    if (coll) info.appendChild(el("p", "eyebrow", coll.title));
+    info.appendChild(el("h1", "page-title", name));
+    var prices = el("div", "price-row");
+    prices.appendChild(el("span", hasRealPrice(p) ? "price-now big" : "price-now soon", str(p.price, 24) || "Price coming soon"));
+    if (hasRealPrice(p) && p.was) prices.appendChild(el("s", "price-was", str(p.was, 24)));
+    info.appendChild(prices);
+    if (hasRealPrice(p)) info.appendChild(el("p", "ship", "Shipping and sales tax are added at checkout, based on where it ships."));
+    info.appendChild(el("p", "pd-blurb", str(p.blurb, 300)));
+
+    var chosen = "";
+    var tops = TOPPINGS(p);
+    if (tops.length > 1) {
+      info.appendChild(el("h2", "pd-label", "Choose your topping"));
+      var box = el("div", "opts");
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "Topping");
+      tops.forEach(function (o, n) {
+        var b = el("button", "opt", str(o.label, 30));
+        b.type = "button";
+        b.setAttribute("aria-pressed", n === 0 ? "true" : "false");
+        if (n === 0) chosen = o.label;
+        b.addEventListener("click", function () {
+          chosen = o.label;
+          box.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          var u = photoUrl(o);
+          if (u) pics.forEach(function (pic, k) { if (pic.url === u) showPic(k); });
+          note.textContent = "Selected: " + chosen + ". Tell us this topping when you order.";
+        });
+        box.appendChild(b);
+      });
+      info.appendChild(box);
+      var note = el("p", "ship", "Selected: " + chosen + ". Tell us this topping when you order.");
+      info.appendChild(note);
+    }
+
+    var pay = payUrl(p);
+    var order = el("a", "btn primary buy", pay ? "Buy now" : (str(p.cta, 16) || "Order on Instagram"));
+    order.href = pay || INSTAGRAM;
+    if (pay) { order.target = "_blank"; order.rel = "noopener"; }
+    info.appendChild(order);
+    var facts = el("ul", "pd-facts");
+    ["3D printed to order", "Ships to your home", pay ? "Secure checkout" : "Message us on Instagram to order: tell us the item, the color and where to ship"].forEach(function (f) { facts.appendChild(el("li", "", f)); });
+    info.appendChild(facts);
+    pd.appendChild(info);
+    host.appendChild(pd);
+
+    /* More from the same collection */
+    var more = DEFAULTS.filter(function (x) { return x !== p && x.collection === p.collection; }).slice(0, 4);
+    if (more.length) {
+      var sec = el("section", "shop-section");
+      var head = el("div", "shop-section-head");
+      head.appendChild(el("h2", "", "More from " + (coll ? coll.title : "the shop")));
+      sec.appendChild(head);
+      var g = el("div", "shop-grid");
+      more.forEach(function (x) { g.appendChild(productCard(x)); });
+      sec.appendChild(g);
+      host.appendChild(sec);
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+  render();
 })();

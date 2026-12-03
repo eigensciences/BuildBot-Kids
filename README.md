@@ -10,6 +10,7 @@ Live at [www.buildbotkids.com](https://www.buildbotkids.com) · Instagram: [@bui
 |---|---|
 | `index.html` | Home page |
 | `shop.html` | Shop now |
+| `product.html` | One product's own page, for example `product.html#snowman-mug` |
 | `pictures.html` | Old Pictures address; forwards to the shop |
 | `videos.html` | Video collection |
 | `make.html` | 3D Maker: shows a picture as a 3D preview in the browser (no download) |
