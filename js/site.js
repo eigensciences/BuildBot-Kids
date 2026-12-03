@@ -1,30 +1,41 @@
 /* ---------------------------------------------------------------
    BuildBot Kids: one script shared by every page.
 
-   SHOP LISTINGS: edit the DEFAULTS list below. One line per listing:
-   name, blurb, price, img ("images/file.jpg"), tint, category
-   ("Christmas", "Halloween" or "Gifting"), cta (button text) and
-   pay (a Stripe Payment Link, which turns the button into Buy now).
+   SHOP LISTINGS: edit the DEFAULTS list below. One entry per product:
+   name, blurb, price ("$12"), was (old price, shown crossed out),
+   img ("images/file.jpg"), collection (an id from COLLECTIONS),
+   options (pictures the buyer can switch between), cta (button text)
+   and pay (a Stripe Payment Link, which turns the button into Buy now).
 
    VIDEOS and PICTURES: edit the lists further down.
 ---------------------------------------------------------------- */
+var COLLECTIONS = [
+  { id: "christmas-mugs", title: "Christmas Mugs", blurb: "Pick your mug, then choose your topping.", banner: "images/christmas-mugs-collection.jpg" },
+  { id: "christmas", title: "Christmas & Seasonal", blurb: "Small festive prints for desks, shelves and stockings." },
+  { id: "friends", title: "Cute Friends & Gifts", blurb: "Little characters that make easy gifts." },
+  { id: "custom", title: "Made to Order", blurb: "Tell us what you want and we'll print it for you." }
+];
+
 var DEFAULTS = [
-  { name: "Snowman Mug", blurb: "A smiling 3D printed snowman mug with a candy-cane handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-snowman-mug.jpg", tint: "#E8508F", category: "Christmas" },
-  { name: "Stocking Mug", blurb: "A red 3D printed Christmas stocking mug with a candy-cane handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-stocking-mug.jpg", tint: "#E8508F", category: "Christmas" },
-  { name: "Santa Mug", blurb: "A 3D printed Santa mug with a red handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-santa-mug.jpg", tint: "#E8508F", category: "Christmas" },
-  { name: "Christmas Tree Mug", blurb: "A green 3D printed Christmas tree mug with a candy-cane handle. Choose your topping: whipped cream, chocolate chip cookie, gingerbread man or marshmallows.", price: "", img: "images/shop-christmas-tree-mug.jpg", tint: "#1FA971", category: "Christmas" },
-  { name: "Snowman Cup", blurb: "A smiling 3D printed snowman with a red scarf and a marshmallow top.", price: "", img: "images/shop-snowman-cup.jpg", tint: "#E8508F", category: "Christmas" },
-  { name: "Dino Egg", blurb: "A little green dinosaur peeking out of its egg.", price: "", img: "images/shop-dino-egg.jpg", tint: "#1FA971", category: "Gifting" },
-  { name: "Sleepy Bear", blurb: "A small 3D printed bear with big eyes, lying down for a rest.", price: "", img: "images/shop-sleepy-bear.jpg", tint: "#FFC93C", category: "Gifting" },
-  { name: "Golden Capybara", blurb: "A golden 3D printed capybara stretched out flat.", price: "", img: "images/shop-golden-capybara.jpg", tint: "#FFC93C", category: "Gifting" },
-  { name: "Smiley Coffee Cup", blurb: "A 3D printed to-go cup with a gold sleeve and a happy face.", price: "", img: "images/shop-smiley-coffee-cup.jpg", tint: "#FFC93C", category: "Gifting" },
-  { name: "Ghost Cup", blurb: "A white 3D printed cup with a friendly ghost face.", price: "", img: "images/shop-ghost-cup.jpg", tint: "#18A9C4", category: "Halloween" },
-  { name: "Advent Calendar", blurb: "A 3D printed Advent calendar to count down to Christmas.", price: "Coming soon", tint: "#E8508F", cta: "Ask us", category: "Christmas" },
-  { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "", tint: "#E8508F", category: "Gifting" },
-  { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "", tint: "#18A9C4" },
-  { name: "Fidgets & Toys", blurb: "Wiggly, clicky toys that come off the printer ready to play.", price: "", tint: "#E8508F" },
-  { name: "Educational Models", blurb: "Models you can hold, made for learning and school projects.", price: "", tint: "#18A9C4" },
-  { name: "Live Design Demo", blurb: "Watch a design go from the screen to a real object.", price: "", tint: "#E8508F", cta: "Ask us" }
+  { name: "Snowman Mug", blurb: "Smiling snowman mug with a candy-cane handle.", price: "", img: "images/shop-snowman-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Gingerbread man", img: "images/snowman-mug-gingerbread.jpg" }, { label: "Whipped cream", img: "images/snowman-mug-whipped-cream.jpg" }, { label: "Chocolate chip cookie", img: "images/snowman-mug-cookie.jpg" }, { label: "Marshmallows", img: "images/snowman-mug-marshmallows.jpg" }, { label: "All four toppings", img: "images/snowman-mug-toppings.jpg", wide: true }, { label: "Topping set", img: "images/snowman-mug-set.jpg", wide: true }] },
+  { name: "Stocking Mug", blurb: "Red Christmas stocking mug with a candy-cane handle.", price: "", img: "images/shop-stocking-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Gingerbread man", img: "images/stocking-mug-gingerbread.jpg" }, { label: "Whipped cream", img: "images/stocking-mug-whipped-cream.jpg" }, { label: "Chocolate chip cookie", img: "images/stocking-mug-cookie.jpg" }, { label: "Marshmallows", img: "images/stocking-mug-marshmallows.jpg" }] },
+  { name: "Santa Mug", blurb: "Santa mug with a red handle.", price: "", img: "images/shop-santa-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Gingerbread man", img: "images/shop-santa-mug.jpg" }, { label: "Topping set", img: "images/santa-mug-set.jpg", wide: true }] },
+  { name: "Christmas Tree Mug", blurb: "Green Christmas tree mug with a candy-cane handle.", price: "", img: "images/shop-christmas-tree-mug.jpg", collection: "christmas-mugs", category: "Christmas",
+    options: [{ label: "Whipped cream", img: "images/shop-christmas-tree-mug.jpg" }, { label: "Marshmallows", img: "images/christmas-tree-mug-marshmallows.jpg" }, { label: "Topping set", img: "images/christmas-tree-mug-set.jpg", wide: true }] },
+  { name: "Snowman Cup", blurb: "Smiling snowman with a red scarf and a marshmallow top.", price: "", img: "images/shop-snowman-cup.jpg", collection: "christmas", category: "Christmas" },
+  { name: "Ghost Cup", blurb: "White cup with a friendly ghost face.", price: "", img: "images/shop-ghost-cup.jpg", collection: "christmas", category: "Halloween" },
+  { name: "Advent Calendar", blurb: "A 3D printed Advent calendar to count down to Christmas.", price: "Coming soon", tint: "#E8508F", cta: "Ask us", collection: "christmas", category: "Christmas" },
+  { name: "Dino Egg", blurb: "A little green dinosaur peeking out of its egg.", price: "", img: "images/shop-dino-egg.jpg", collection: "friends", category: "Gifting" },
+  { name: "Sleepy Bear", blurb: "A small bear with big eyes, lying down for a rest.", price: "", img: "images/shop-sleepy-bear.jpg", collection: "friends", category: "Gifting" },
+  { name: "Golden Capybara", blurb: "A golden capybara stretched out flat.", price: "", img: "images/shop-golden-capybara.jpg", collection: "friends", category: "Gifting" },
+  { name: "Smiley Coffee Cup", blurb: "A to-go cup with a gold sleeve and a happy face.", price: "", img: "images/shop-smiley-coffee-cup.jpg", collection: "friends", category: "Gifting" },
+  { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "", tint: "#E8508F", collection: "custom" },
+  { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "", tint: "#18A9C4", collection: "custom" },
+  { name: "Fidgets & Toys", blurb: "Wiggly, clicky toys that come off the printer ready to play.", price: "", tint: "#E8508F", collection: "custom" },
+  { name: "Educational Models", blurb: "Models you can hold, made for learning and school projects.", price: "", tint: "#18A9C4", collection: "custom" }
 ];
 var INSTAGRAM = "https://www.instagram.com/buildbotkids/";
 
@@ -53,60 +64,103 @@ function placeholder() {
 function payUrl(p) { return typeof p.pay === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/?=&%.]+$/.test(p.pay) ? p.pay : ""; }
 
 var grid = document.getElementById("shop-grid");
-var shopList = [], shopCat = "";
-function renderShop(all) {
-  if (all) shopList = all;
-  var list = shopCat ? shopList.filter(function (p) { return p.category === shopCat; }) : shopList;
-  var limit = parseInt(grid.dataset.limit, 10);
-  if (limit) list = list.slice(0, limit);
-  grid.textContent = "";
-  if (!list.length) {
-    grid.appendChild(el("p", "empty", shopCat ? shopCat + " prints are coming soon. Check back or follow us on Instagram." : "New prints are on the way. Check back soon."));
-    return;
+/* One product card: picture, name, options, price, order button. */
+function productCard(p) {
+  var name = str(p.name, 60) || "Untitled print";
+  var pay = payUrl(p);
+  var cta = str(p.cta, 16) || (pay ? "Buy now" : "Order now");
+  var card = el("article", "card product");
+  var photo = el("div", "photo");
+  photo.style.setProperty("--tint", safeTint(p.tint));
+  var url = photoUrl(p), img = null;
+  if (url) {
+    img = el("img");
+    img.alt = name;
+    img.loading = "lazy";
+    img.addEventListener("error", function () { photo.textContent = ""; photo.appendChild(placeholder()); });
+    img.src = url;
+    photo.appendChild(img);
+  } else {
+    photo.appendChild(placeholder());
   }
-  list.forEach(function (p) {
-    var name = str(p.name, 60) || "Untitled print";
-    var pay = payUrl(p);
-    var cta = str(p.cta, 16) || (pay ? "Buy now" : "Order");
-    var card = el("article", "card");
-    var photo = el("div", "photo");
-    photo.style.setProperty("--tint", safeTint(p.tint));
-    var url = photoUrl(p);
-    if (url) {
-      var img = el("img");
-      img.alt = name;
-      img.loading = "lazy";
-      img.addEventListener("error", function () { photo.textContent = ""; photo.appendChild(placeholder()); });
-      img.src = url;
-      photo.appendChild(img);
-    } else {
-      photo.appendChild(placeholder());
-    }
-    var body = el("div", "card-body");
-    body.appendChild(el("h3", "", name));
-    body.appendChild(el("p", "", str(p.blurb, 200)));
-    var foot = el("div", "card-foot");
-    foot.appendChild(el("span", "price", str(p.price, 24) || "Message for price"));
-    var order = el("a", pay ? "btn primary small" : "btn ghost small", cta);
-    order.href = pay || INSTAGRAM;
-    if (pay) { order.target = "_blank"; order.rel = "noopener"; }
-    order.setAttribute("aria-label", cta + ": " + name + (pay ? ", secure checkout with Stripe" : " on Instagram"));
-    foot.appendChild(order);
-    body.appendChild(foot);
-    card.appendChild(photo);
-    card.appendChild(body);
-    grid.appendChild(card);
-  });
+  var body = el("div", "card-body");
+  body.appendChild(el("h3", "", name));
+  body.appendChild(el("p", "", str(p.blurb, 200)));
+
+  var opts = Array.isArray(p.options) ? p.options.filter(function (o) { return o && photoUrl(o); }) : [];
+  if (img && opts.length > 1) {
+    var box = el("div", "opts");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Options for " + name);
+    opts.forEach(function (o, n) {
+      var b = el("button", "opt", str(o.label, 30));
+      b.type = "button";
+      b.setAttribute("aria-pressed", n === 0 ? "true" : "false");
+      b.addEventListener("click", function () {
+        img.src = photoUrl(o);
+        img.alt = name + ", " + str(o.label, 30);
+        img.classList.toggle("wide", !!o.wide);
+        box.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+      box.appendChild(b);
+    });
+    body.appendChild(box);
+  }
+
+  var prices = el("div", "price-row");
+  var price = str(p.price, 24);
+  prices.appendChild(el("span", price ? "price-now" : "price-now soon", price || "Price coming soon"));
+  if (price && p.was) prices.appendChild(el("s", "price-was", str(p.was, 24)));
+  body.appendChild(prices);
+  body.appendChild(el("p", "ship", "3D printed to order · Ships to your home"));
+  var order = el("a", "btn primary small buy", cta);
+  order.href = pay || INSTAGRAM;
+  if (pay) { order.target = "_blank"; order.rel = "noopener"; }
+  order.setAttribute("aria-label", cta + ": " + name + (pay ? ", secure checkout with Stripe" : " on Instagram"));
+  body.appendChild(order);
+  card.appendChild(photo);
+  card.appendChild(body);
+  return card;
 }
-if (grid) renderShop(DEFAULTS);
-var tabs = document.querySelectorAll(".tab");
-tabs.forEach(function (t) {
-  t.addEventListener("click", function () {
-    shopCat = t.dataset.cat;
-    tabs.forEach(function (o) { o.setAttribute("aria-pressed", o === t ? "true" : "false"); });
-    renderShop();
+
+/* Home page: a short row of featured products. */
+if (grid) {
+  var limit = parseInt(grid.dataset.limit, 10) || DEFAULTS.length;
+  DEFAULTS.slice(0, limit).forEach(function (p) { grid.appendChild(productCard(p)); });
+}
+
+/* Shop page: every product, grouped into collections. */
+(function () {
+  var host = document.getElementById("shop-sections");
+  var jump = document.getElementById("shop-jump");
+  if (!host) return;
+  COLLECTIONS.forEach(function (c) {
+    var items = DEFAULTS.filter(function (p) { return p.collection === c.id; });
+    if (!items.length) return;
+    var sec = el("section", "shop-section");
+    sec.id = "c-" + c.id;
+    var head = el("div", "shop-section-head");
+    head.appendChild(el("h2", "", c.title));
+    if (c.blurb) head.appendChild(el("p", "", c.blurb));
+    sec.appendChild(head);
+    if (c.banner && photoUrl({ img: c.banner })) {
+      var b = el("img", "shop-banner");
+      b.src = c.banner;
+      b.alt = c.title + " collection";
+      b.loading = "lazy";
+      sec.appendChild(b);
+    }
+    var g = el("div", "shop-grid");
+    items.forEach(function (p) { g.appendChild(productCard(p)); });
+    sec.appendChild(g);
+    host.appendChild(sec);
+    if (jump) {
+      var a = el("a", "tab", c.title);
+      a.href = "#c-" + c.id;
+      jump.appendChild(a);
+    }
   });
-});
+})();
 
 /* Hero: draw an Advent calendar as printed layers, bottom to top, then its 24 doors. */
 (function () {
