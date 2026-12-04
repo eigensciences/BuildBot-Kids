@@ -61,7 +61,18 @@ function placeholder() {
 }
 
 /* A listing with a Stripe Payment Link in "pay" gets a Buy now button that opens Stripe's checkout. */
-function payUrl(p) { return typeof p.pay === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/?=&%.]+$/.test(p.pay) ? p.pay : ""; }
+/* SHOP_PAY_LINK is one Stripe Payment Link used for every product that has a real price.
+   Leave it "" to send buyers to Instagram instead. A product can still have its own link in "pay". */
+var SHOP_PAY_LINK = "";
+function stripeLink(u) { return typeof u === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/]+$/.test(u) ? u : ""; }
+function payUrl(p) { return stripeLink(p.pay) || (hasRealPrice(p) ? stripeLink(SHOP_PAY_LINK) : ""); }
+/* The checkout link for one product, tagged with the product (and topping) so the order shows what was bought. */
+function payHref(p, option) {
+  var base = payUrl(p);
+  if (!base) return "";
+  var ref = slugOf(p) + (option ? "_" + slugOf({ name: option }) : "");
+  return base + "?client_reference_id=" + encodeURIComponent(ref.slice(0, 200));
+}
 
 var grid = document.getElementById("shop-grid");
 function slugOf(p) { return str(p.name, 60).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
@@ -133,9 +144,10 @@ function productCard(p) {
   if (hasRealPrice(p)) prices.appendChild(el("span", "price-plus", "+ shipping & tax"));
   body.appendChild(prices);
   body.appendChild(el("p", "ship", "3D printed to order · Ships to your home"));
-  var order = el("a", "btn primary small buy", pay ? "Buy now" : "View details");
-  order.href = pay || page;
-  if (pay) { order.target = "_blank"; order.rel = "noopener"; }
+  var direct = pay && TOPPINGS(p).length < 2;
+  var order = el("a", "btn primary small buy", direct ? "Buy now" : (TOPPINGS(p).length > 1 ? "Choose your topping" : "View details"));
+  order.href = direct ? payHref(p) : page;
+  if (direct) { order.target = "_blank"; order.rel = "noopener"; }
   body.appendChild(order);
   card.appendChild(photo);
   card.appendChild(body);
@@ -575,18 +587,19 @@ var PICTURES = [
           box.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
           var u = photoUrl(o);
           if (u) pics.forEach(function (pic, k) { if (pic.url === u) showPic(k); });
-          note.textContent = "Selected: " + chosen + ". Tell us this topping when you order.";
+          note.textContent = "Selected: " + chosen + (payUrl(p) ? "." : ". Tell us this topping when you order.");
+          if (payUrl(p)) order.href = payHref(p, chosen);
         });
         box.appendChild(b);
       });
       info.appendChild(box);
-      var note = el("p", "ship", "Selected: " + chosen + ". Tell us this topping when you order.");
+      var note = el("p", "ship", "Selected: " + chosen + (payUrl(p) ? "." : ". Tell us this topping when you order."));
       info.appendChild(note);
     }
 
     var pay = payUrl(p);
     var order = el("a", "btn primary buy", pay ? "Buy now" : (str(p.cta, 16) || "Order on Instagram"));
-    order.href = pay || INSTAGRAM;
+    order.href = pay ? payHref(p, chosen) : INSTAGRAM;
     if (pay) { order.target = "_blank"; order.rel = "noopener"; }
     info.appendChild(order);
     var facts = el("ul", "pd-facts");
