@@ -63,7 +63,7 @@ function placeholder() {
 /* A listing with a Stripe Payment Link in "pay" gets a Buy now button that opens Stripe's checkout. */
 /* SHOP_PAY_LINK is one Stripe Payment Link used for every product that has a real price.
    Leave it "" to send buyers to Instagram instead. A product can still have its own link in "pay". */
-var SHOP_PAY_LINK = "";
+var SHOP_PAY_LINK = "https://buy.stripe.com/dRmdR9c5cazicsv2lF04800";
 function stripeLink(u) { return typeof u === "string" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/]+$/.test(u) ? u : ""; }
 function payUrl(p) { return stripeLink(p.pay) || (hasRealPrice(p) ? stripeLink(SHOP_PAY_LINK) : ""); }
 /* The checkout link for one product, tagged with the product (and topping) so the order shows what was bought. */
