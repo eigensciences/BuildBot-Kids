@@ -37,7 +37,7 @@
   var current = null;         // { positions: Float32Array, w, d, h } in millimetres
 
   function say(msg, bad) { statusEl.textContent = msg || ""; statusEl.classList.toggle("bad", !!bad); }
-  function mode() { for (var i = 0; i < modeInputs.length; i++) if (modeInputs[i].checked) return modeInputs[i].value; return "solid"; }
+  function mode() { for (var i = 0; i < modeInputs.length; i++) if (modeInputs[i].checked) return modeInputs[i].value; return "puffy"; }
 
   /* ---------- picture sampling ---------- */
   function sample(maxSide) {
@@ -108,6 +108,58 @@
     return m.data;
   }
 
+  /* PUFFY-START */
+  /* Rounded figure: the shape swells up in the middle, on the front and the back, like a soft toy.
+     solid = 1 where the shape is. Returns a closed mesh, z from 0 to 2 * half. */
+  function puffy(solid, w, h, s, half) {
+    var INF = 1e9, d = new Float32Array(w * h), i, j, k;
+    function at(x, y) { return x < 0 || y < 0 || x >= w || y >= h ? 0 : d[y * w + x]; }
+    for (k = 0; k < w * h; k++) d[k] = solid[k] ? INF : 0;
+    for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+      k = j * w + i; if (!d[k]) continue;
+      d[k] = Math.min(d[k], at(i - 1, j) + 1, at(i, j - 1) + 1, at(i - 1, j - 1) + 1.414, at(i + 1, j - 1) + 1.414);
+    }
+    var R = 0;
+    for (j = h - 1; j >= 0; j--) for (i = w - 1; i >= 0; i--) {
+      k = j * w + i; if (!d[k]) continue;
+      d[k] = Math.min(d[k], at(i + 1, j) + 1, at(i, j + 1) + 1, at(i + 1, j + 1) + 1.414, at(i - 1, j + 1) + 1.414);
+      if (d[k] > R) R = d[k];
+    }
+    if (R < 2) return null;
+    var RIM = Math.min(0.6, half * 0.5), z = new Float32Array(w * h);
+    for (k = 0; k < w * h; k++) {
+      if (!d[k]) continue;
+      var t = 1 - Math.min(d[k], R) / R;
+      z[k] = Math.max(RIM, half * Math.sqrt(1 - t * t));
+    }
+    /* soften the ridges the distance map leaves */
+    for (var pass = 0; pass < 2; pass++) {
+      var zz = new Float32Array(z);
+      for (j = 1; j < h - 1; j++) for (i = 1; i < w - 1; i++) {
+        k = j * w + i; if (!d[k]) continue;
+        var sum = 0, n = 0;
+        for (var b = -1; b <= 1; b++) for (var a = -1; a <= 1; a++) { var q = (j + b) * w + i + a; if (d[q]) { sum += zz[q]; n++; } }
+        z[k] = Math.max(RIM, sum / n);
+      }
+    }
+    function quadIn(x, y) { return x >= 0 && y >= 0 && x < w - 1 && y < h - 1 && solid[y * w + x] && solid[y * w + x + 1] && solid[(y + 1) * w + x] && solid[(y + 1) * w + x + 1]; }
+    function P(x, y, sign) { return [x * s, (h - 1 - y) * s, half + sign * z[y * w + x]]; }
+    var m = new Mesh(), count = 0;
+    function wall(x0, y0, x1, y1) { m.quad(P(x0, y0, -1), P(x1, y1, -1), P(x1, y1, 1), P(x0, y0, 1)); }
+    for (j = 0; j < h - 1; j++) for (i = 0; i < w - 1; i++) {
+      if (!quadIn(i, j)) continue;
+      count++;
+      m.quad(P(i, j + 1, 1), P(i + 1, j + 1, 1), P(i + 1, j, 1), P(i, j, 1));
+      m.quad(P(i, j, -1), P(i + 1, j, -1), P(i + 1, j + 1, -1), P(i, j + 1, -1));
+      if (!quadIn(i, j + 1)) wall(i, j + 1, i + 1, j + 1);
+      if (!quadIn(i + 1, j)) wall(i + 1, j + 1, i + 1, j);
+      if (!quadIn(i, j - 1)) wall(i + 1, j, i, j);
+      if (!quadIn(i - 1, j)) wall(i, j, i, j + 1);
+    }
+    return count < 8 ? null : m.data;
+  }
+  /* PUFFY-END */
+
   function build() {
     var kind = mode();
     var sizeMm = +sizeIn.value, heightMm = +heightIn.value, thr = +detailIn.value / 100, invert = invertIn.checked;
@@ -170,6 +222,15 @@
       }
       hc = crop; w = cw; h = ch; s = sizeMm / Math.max(w, h);
       total = heightMm;
+      if (kind === "puffy") {
+        var mask = new Uint8Array(w * h);
+        for (i = 0; i < w * h; i++) mask[i] = hc[i] > 0 ? 1 : 0;
+        var half = Math.min(heightMm * 1.5, sizeMm * 0.3);
+        s = sizeMm / Math.max(w - 1, h - 1);
+        data = puffy(mask, w, h, s, half);
+        if (!data) return null;
+        return { positions: new Float32Array(data), w: (w - 1) * s, d: (h - 1) * s, h: half * 2 };
+      }
     }
     data = columns(hc, w, h, s);
     return { positions: new Float32Array(data), w: w * s, d: h * s, h: total };
@@ -248,7 +309,7 @@
   }
 
   /* ---------- update loop ---------- */
-  var MODE_NAMES = { solid: "Solid shape", raised: "Raised drawing", relief: "Photo relief" };
+  var MODE_NAMES = { puffy: "Rounded 3D figure", solid: "Solid shape", raised: "Raised drawing", relief: "Photo relief" };
   var timer = null;
   function refresh() { clearTimeout(timer); timer = setTimeout(update, 120); }
 
