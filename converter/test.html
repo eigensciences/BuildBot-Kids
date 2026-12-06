@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildBot Kids converter test</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #0F3A4D; line-height: 1.5; }
+  h1 { font-size: 1.6rem; }
+  form { display: grid; gap: 14px; padding: 20px; border: 1px solid #CFE0E6; border-radius: 14px; }
+  button { font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 999px; background: #D93C7E; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #out { margin-top: 20px; padding: 16px; border-radius: 12px; background: #F0F7F9; white-space: pre-wrap; min-height: 3em; }
+  .bad { color: #B3261E; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Converter test page</h1>
+<p>This page runs on your own computer. Use it to check the converter works before connecting the website.</p>
+<form id="f">
+  <label for="pic">Picture (JPG or PNG)</label>
+  <input id="pic" type="file" accept="image/*" required>
+  <label for="size">Longest side, in millimetres</label>
+  <input id="size" type="number" min="30" max="200" value="80">
+  <button id="go" type="submit">Make 3D model</button>
+</form>
+<div id="out">Choose a picture and press the button. The first model takes longer, because the AI has to load.</div>
+<script>
+var f = document.getElementById("f"), out = document.getElementById("out"), go = document.getElementById("go");
+f.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var body = new FormData();
+  body.append("picture", document.getElementById("pic").files[0]);
+  body.append("size_mm", document.getElementById("size").value);
+  go.disabled = true; out.className = ""; out.textContent = "Working... this can take from a few seconds to a few minutes.";
+  try {
+    var r = await fetch("/api/convert", { method: "POST", body: body });
+    var j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "Something went wrong.");
+    out.textContent = "Done. Model ID: " + j.id + "\nSize: " + j.size_mm.join(" x ") + " mm\n\nOpen this file in Bambu Studio to see and print it:\nmodels/" + j.id + "/model.stl";
+  } catch (err) { out.className = "bad"; out.textContent = err.message; }
+  go.disabled = false;
+});
+</script>
+</body>
+</html>
