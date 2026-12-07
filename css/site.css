@@ -407,3 +407,6 @@ a.photo { display: grid; text-decoration: none; color: inherit; }
 .pd-info .btn.buy { justify-self: start; padding: 14px 34px; font-size: 1.05rem; margin-top: 8px; }
 .pd-facts { margin: 8px 0 0; padding: 14px 0 0 1.2em; border-top: 1px solid var(--line); color: var(--muted); display: grid; gap: 6px; font-size: 0.95rem; }
 @media (max-width: 820px) { .pd { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Community videos */
+.shot video { width: 100%; max-height: 620px; display: block; background: #0F3A4D; object-fit: contain; }
