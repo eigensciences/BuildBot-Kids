@@ -242,11 +242,11 @@ if (grid) {
   if (!pop) return;
   /* Show it once a day per visitor, not on every visit. */
   var today = new Date().toISOString().slice(0, 10);
-  try { if (localStorage.getItem("bbk-xmas-pop") === today) { pop.hidden = true; return; } } catch (e) {}
+  try { if (localStorage.getItem("bbk-fund-pop") === today) { pop.hidden = true; return; } } catch (e) {}
   function close() {
     pop.hidden = true;
     document.removeEventListener("keydown", onKey);
-    try { localStorage.setItem("bbk-xmas-pop", today); } catch (e) {}
+    try { localStorage.setItem("bbk-fund-pop", today); } catch (e) {}
   }
   function onKey(e) { if (e.key === "Escape") close(); }
   document.getElementById("xmas-x").addEventListener("click", close);

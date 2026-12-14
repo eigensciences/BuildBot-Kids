@@ -459,3 +459,11 @@ a.photo { display: grid; text-decoration: none; color: inherit; }
 .contact-way { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--muted); overflow-wrap: anywhere; }
 .contact-way strong { color: var(--ink); }
 .contact-way:hover { border-color: var(--accent); }
+
+/* Fundraiser flyer (pop-up and Community page) */
+.pop-flyer { width: min(430px, 100%); padding: 14px 14px 18px; gap: 12px; }
+.pop-flyer img { display: block; width: 100%; height: auto; max-height: 68vh; object-fit: contain; border-radius: 12px; }
+.pop-flyer .pop-x { top: 6px; right: 6px; background: #FFFFFF; z-index: 1; }
+.fund-flyer img { width: min(280px, 70vw); }
+.fund-flyer figcaption { max-width: 280px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
