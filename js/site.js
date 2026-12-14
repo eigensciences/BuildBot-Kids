@@ -567,7 +567,7 @@ var PICTURES = [
     prices.appendChild(el("span", hasRealPrice(p) ? "price-now big" : "price-now soon", str(p.price, 24) || "Price coming soon"));
     if (hasRealPrice(p) && p.was) prices.appendChild(el("s", "price-was", str(p.was, 24)));
     info.appendChild(prices);
-    if (hasRealPrice(p)) info.appendChild(el("p", "ship", "Shipping and sales tax are added at checkout, based on where it ships."));
+    if (hasRealPrice(p)) info.appendChild(el("p", "ship", "Shipping is $6 in the USA. Sales tax is added at checkout. Ordering from Canada? See our Shipping Policy in the footer."));
     info.appendChild(el("p", "pd-blurb", str(p.blurb, 300)));
 
     var chosen = "";

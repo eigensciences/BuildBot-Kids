@@ -437,3 +437,7 @@ a.photo { display: grid; text-decoration: none; color: inherit; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-legal a:hover { color: #FFFFFF; }
+.policy-table { border-collapse: collapse; width: 100%; max-width: 460px; }
+.policy-table th, .policy-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.policy-table th { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.policy-table td { color: var(--ink); }
