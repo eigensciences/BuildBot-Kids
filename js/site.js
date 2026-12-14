@@ -569,6 +569,7 @@ var PICTURES = [
     info.appendChild(prices);
     if (hasRealPrice(p)) info.appendChild(el("p", "ship", "Shipping is $6 in the USA. Sales tax is added at checkout. Ordering from Canada? See our Shipping Policy in the footer."));
     info.appendChild(el("p", "ship", "Warning: choking hazard. Small parts. Not for children under 3 years. Keep away from high heat."));
+    if (/\b(mug|cup)\b/i.test(str(p.name, 80))) info.appendChild(el("p", "ship", "Decorative item only. Not for food or drink."));
     info.appendChild(el("p", "pd-blurb", str(p.blurb, 300)));
 
     var chosen = "";
