@@ -426,3 +426,14 @@ a.photo { display: grid; text-decoration: none; color: inherit; }
 .fund-qr img { width: min(220px, 60vw); height: auto; border-radius: 14px; border: 1px solid var(--line); background: #FFFFFF; display: block; margin: 0 auto; }
 .fund-qr figcaption { font-size: 0.9rem; margin-top: 8px; max-width: 220px; margin-inline: auto; }
 @media (max-width: 760px) { .fund { grid-template-columns: 1fr; } }
+
+/* Policy pages */
+.policy { max-width: 760px; display: grid; gap: 14px; }
+.policy h2 { font-size: 1.3rem; margin-top: 18px; }
+.policy p, .policy li { color: var(--muted); }
+.policy ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+.policy strong { color: var(--ink); }
+.policy-date { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal a:hover { color: #FFFFFF; }
