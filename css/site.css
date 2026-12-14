@@ -441,3 +441,9 @@ a.photo { display: grid; text-decoration: none; color: inherit; }
 .policy-table th, .policy-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .policy-table th { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .policy-table td { color: var(--ink); }
+
+/* FAQ */
+.faq-item { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 18px; }
+.faq-item summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--ink); list-style-position: outside; margin-left: 1.1rem; }
+.faq-item summary:hover { color: var(--accent); }
+.faq-item p { margin: 0; padding: 0 0 18px; }
