@@ -165,37 +165,16 @@ if (grid) {
   DEFAULTS.slice(0, limit).forEach(function (p) { grid.appendChild(productCard(p)); });
 }
 
-/* Shop page: every product, grouped into collections. */
+/* Shop page: every product together in one grid. Items you can buy now come first. */
 (function () {
   var host = document.getElementById("shop-sections");
-  var jump = document.getElementById("shop-jump");
   if (!host) return;
-  COLLECTIONS.forEach(function (c) {
-    var items = DEFAULTS.filter(function (p) { return p.collection === c.id; });
-    if (!items.length) return;
-    var sec = el("section", "shop-section");
-    sec.id = "c-" + c.id;
-    var head = el("div", "shop-section-head");
-    head.appendChild(el("h2", "", c.title));
-    if (c.blurb) head.appendChild(el("p", "", c.blurb));
-    sec.appendChild(head);
-    if (c.banner && photoUrl({ img: c.banner })) {
-      var b = el("img", "shop-banner");
-      b.src = c.banner;
-      b.alt = c.title + " collection";
-      b.loading = "lazy";
-      sec.appendChild(b);
-    }
-    var g = el("div", "shop-grid");
-    items.forEach(function (p) { g.appendChild(productCard(p)); });
-    sec.appendChild(g);
-    host.appendChild(sec);
-    if (jump) {
-      var a = el("a", "tab", c.title);
-      a.href = "#c-" + c.id;
-      jump.appendChild(a);
-    }
-  });
+  var buyable = DEFAULTS.filter(function (p) { return hasRealPrice(p); });
+  var fresh = DEFAULTS.filter(function (p) { return !hasRealPrice(p) && p.collection === "new"; });
+  var rest = DEFAULTS.filter(function (p) { return !hasRealPrice(p) && p.collection !== "new"; });
+  var g = el("div", "shop-grid");
+  buyable.concat(fresh, rest).forEach(function (p) { g.appendChild(productCard(p)); });
+  host.appendChild(g);
 })();
 
 /* Hero: draw an Advent calendar as printed layers, bottom to top, then its 24 doors. */
