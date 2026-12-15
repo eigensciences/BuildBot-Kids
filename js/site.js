@@ -10,6 +10,7 @@
    VIDEOS and PICTURES: edit the lists further down.
 ---------------------------------------------------------------- */
 var COLLECTIONS = [
+  { id: "new", title: "New This Season", blurb: "Fresh off the printer. Prices coming soon." },
   { id: "christmas-mugs", title: "Christmas Mugs", blurb: "Pick your mug, then choose your topping.", banner: "images/christmas-mugs-collection.jpg" },
   { id: "christmas", title: "Christmas & Seasonal", blurb: "Small festive prints for desks, shelves and stockings." },
   { id: "friends", title: "Cute Friends & Gifts", blurb: "Little characters that make easy gifts." },
@@ -32,6 +33,10 @@ var DEFAULTS = [
   { name: "Sleepy Bear", blurb: "A small bear with big eyes, lying down for a rest.", price: "$10", img: "images/shop-sleepy-bear.jpg", collection: "friends", category: "Gifting" },
   { name: "Golden Capybara", blurb: "A golden capybara stretched out flat.", price: "$10", img: "images/shop-golden-capybara.jpg", collection: "friends", category: "Gifting" },
   { name: "Smiley Coffee Cup", blurb: "A to-go cup with a gold sleeve and a happy face.", price: "$10", img: "images/shop-smiley-coffee-cup.jpg", collection: "friends", category: "Gifting" },
+  { name: "Flower Vase", blurb: "A bunch of pink flowers in a round white vase.", price: "Price coming soon", cta: "Ask us", img: "images/shop-flower-vase.jpg", collection: "new", category: "Gifting" },
+  { name: "Igloo", blurb: "A little white igloo with a doorway.", price: "Price coming soon", cta: "Ask us", img: "images/shop-igloo.jpg", collection: "new", category: "Gifting" },
+  { name: "Lemon Slice Keychain", blurb: "A bright yellow lemon slice on a bead chain.", price: "Price coming soon", cta: "Ask us", img: "images/shop-lemon-keychain.jpg", collection: "new", category: "Gifting" },
+  { name: "Teacher Name Pencil", blurb: "A pencil with a name spelled out in letter blocks. Tell us the name and the colors you would like.", price: "Price coming soon", cta: "Ask us", img: "images/shop-name-pencil.jpg", photos: ["images/name-pencil-green.jpg", "images/name-pencil-orange.jpg"], collection: "new", category: "Gifting" },
   { name: "Custom Keychains", blurb: "Your name, a shape or a little charm, printed in your color.", price: "Custom quote", cta: "Ask us", tint: "#E8508F", collection: "custom" },
   { name: "3D Puzzles", blurb: "Printed pieces that click together.", price: "Custom quote", cta: "Ask us", tint: "#18A9C4", collection: "custom" },
   { name: "Fidgets & Toys", blurb: "Wiggly, clicky toys that come off the printer ready to play.", price: "Custom quote", cta: "Ask us", tint: "#E8508F", collection: "custom" },
@@ -530,6 +535,7 @@ var PICTURES = [
     function addPic(o, label) { var u = photoUrl(o); if (u && !seen[u]) { seen[u] = 1; pics.push({ url: u, label: label, wide: !!o.wide }); } }
     addPic(p, name);
     (Array.isArray(p.options) ? p.options : []).forEach(function (o) { addPic(o, name + ", " + str(o.label, 30)); });
+    (Array.isArray(p.photos) ? p.photos : []).forEach(function (u, k) { addPic({ img: u }, name + ", picture " + (k + 2)); });
     var gallery = el("div", "pd-gallery");
     var main = el("div", "pd-main");
     main.style.setProperty("--tint", safeTint(p.tint));
